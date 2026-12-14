@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NYS Algebra 1 Regents Exam Prep & Question Generator</title>
+  <title>NYS Algebra 1 Regents Exam Prep</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Source Serif 4 for authentic Regents exam typography -->
+  <!-- Google Fonts: Inter & Source Serif 4 for authentic Regents typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -20,17 +20,16 @@
         extend: {
           colors: {
             regents: {
-              navy: '#0f294a',
-              navyLight: '#1a3d6b',
-              gold: '#d97706',
-              goldLight: '#fef3c7',
-              slateBg: '#f8fafc',
-              ink: '#1e293b'
+              navy: '#1B365D',
+              navyLight: '#27497A',
+              paper: '#FAF9F6',
+              gold: '#D97706',
+              ink: '#1E293B'
             }
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['"Source Serif 4"', 'Georgia', 'serif']
+            serif: ['"Source Serif 4"', 'Georgia', '"Times New Roman"', 'serif']
           }
         }
       }
@@ -38,78 +37,73 @@
   </script>
   <style>
     body {
-      background-color: #f8fafc;
-      color: #1e293b;
+      background-color: #FAF9F6;
+      color: #1E293B;
       font-family: 'Inter', system-ui, sans-serif;
     }
     .regents-serif {
-      font-family: 'Source Serif 4', Georgia, serif;
+      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
     }
     .katex {
-      font-size: 1.06em;
+      font-size: 1.07em;
     }
-    /* Custom subtle scrollbar */
+    .regents-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 2px 6px -1px rgba(27, 54, 93, 0.06);
+    }
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: #F1F5F9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #CBD5E1;
       border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    /* Print-like Regents box border */
-    .regents-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 2px 6px -1px rgba(15, 41, 74, 0.06);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Top Official NYS Regents Header -->
+  <!-- Official NYS Regents Academic Header -->
   <header class="bg-regents-navy text-white shadow-md sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
         <!-- Brand / Exam Title -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-lg bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
             </svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">The University of the State of New York</span>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-amber-300">
+              The University of the State of New York
             </div>
             <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
-              Regents High School Examination: <span class="text-amber-300">Algebra I</span>
+              Regents High School Examination: <span class="text-amber-200">Algebra I</span>
             </h1>
           </div>
         </div>
 
-        <!-- Always-Accessible Student Exam Tools -->
+        <!-- Student Exam Tools (Always Accessible) -->
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openModal('refSheetModal')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium transition">
+          <button onclick="openModal('refSheetModal')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-xs sm:text-sm font-semibold transition cursor-pointer">
             <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             Reference Sheet
           </button>
-          <button onclick="openModal('grapherModal')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-medium transition">
+          <button onclick="openModal('grapherModal')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-xs sm:text-sm font-semibold transition cursor-pointer">
             <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
             </svg>
-            Grapher & Scratchpad
+            Graphing Calculator
           </button>
-          <a href="https://www.nysedregents.org/algebraone/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm" title="Official NYSED Algebra I Regents Archive">
-            <span>NYSED Archive</span>
+          <a href="https://www.nysedregents.org/algebraone/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition shadow-sm" title="Past NYSED Algebra I Regents Exams">
+            <span>NYSED Past Exams</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
@@ -118,103 +112,88 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="flex space-x-1 border-t border-white/15 pt-2 overflow-x-auto" aria-label="Tabs">
-        <button id="tab-practice" onclick="switchTab('practice')" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 border-amber-400 text-amber-300 bg-white/10 whitespace-nowrap transition">
-          1. Practice & AI Generator
+      <nav class="flex space-x-1 border-t border-white/15 pt-2 overflow-x-auto" aria-label="Primary Navigation">
+        <button id="tab-practice" onclick="switchTab('practice')" class="px-4 py-2.5 text-sm font-semibold rounded-t-lg border-b-2 border-amber-400 text-amber-200 bg-white/10 whitespace-nowrap transition cursor-pointer">
+          1. Practice & Question Generator
         </button>
-        <button id="tab-simulator" onclick="switchTab('simulator')" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-300 hover:text-white hover:bg-white/5 whitespace-nowrap transition">
+        <button id="tab-simulator" onclick="switchTab('simulator')" class="px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-200 hover:text-white hover:bg-white/5 whitespace-nowrap transition cursor-pointer">
           2. Timed Regents Simulator
         </button>
-        <button id="tab-analytics" onclick="switchTab('analytics')" class="tab-btn px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-300 hover:text-white hover:bg-white/5 whitespace-nowrap transition">
-          3. Topic Mastery & Analytics
+        <button id="tab-analytics" onclick="switchTab('analytics')" class="px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-slate-200 hover:text-white hover:bg-white/5 whitespace-nowrap transition cursor-pointer">
+          3. Mastery & Progress Tracker
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Toast / Status Banner -->
-  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-regents-navy text-white px-4 py-3 rounded-xl shadow-xl border border-amber-400/40 flex items-center gap-3 text-sm">
-    <span id="toastIcon" class="text-amber-400 font-bold">ℹ</span>
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-regents-navy text-white px-4 py-3 rounded-xl shadow-xl border border-amber-400/50 flex items-center gap-3 text-sm">
+    <span id="toastIcon" class="text-amber-300 font-bold">ℹ</span>
     <span id="toastMessage">Notification</span>
   </div>
 
-  <!-- Main Content Container -->
+  <!-- Main Content -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- =====================================================================
-         VIEW 1: PRACTICE & AI QUESTION GENERATOR
+         TAB 1: PRACTICE MODE & ALGORITHMIC QUESTION GENERATOR
          ===================================================================== -->
     <section id="view-practice" class="space-y-6">
-      <!-- Control & AI Generator Bar -->
+      <!-- Filter & Problem Generator Bar -->
       <div class="regents-card rounded-xl p-5">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <!-- Filter Controls -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-grow">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-grow">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">NYS Next-Gen Domain / Topic</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">NYS Algebra 1 Topic</label>
               <select id="filterTopic" onchange="applyPracticeFilters()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:border-regents-navy focus:outline-none">
-                <option value="ALL">All Algebra 1 Topics (18+ Items)</option>
+                <option value="ALL">All Algebra 1 Topics (24 Archive Items + Unlimited)</option>
                 <option value="Linear Equations & Inequalities">Linear Equations & Inequalities</option>
                 <option value="Systems of Equations & Inequalities">Systems of Equations & Inequalities</option>
+                <option value="Functions & Sequences">Functions & Sequences</option>
+                <option value="Quadratic Equations & Functions">Quadratic Equations & Functions</option>
+                <option value="Exponential Functions">Exponential Functions</option>
                 <option value="Polynomials & Factoring">Polynomials & Factoring</option>
-                <option value="Quadratic Functions & Equations">Quadratic Functions & Equations</option>
-                <option value="Exponential Growth & Decay">Exponential Growth & Decay</option>
-                <option value="Functions, Domain & Rate of Change">Functions, Domain & Rate of Change</option>
-                <option value="Arithmetic & Geometric Sequences">Arithmetic & Geometric Sequences</option>
-                <option value="Statistics & Regression">Statistics & Regression</option>
+                <option value="Statistics & Data">Statistics & Data</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Regents Exam Part</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Regents Exam Part</label>
               <select id="filterPart" onchange="applyPracticeFilters()" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:border-regents-navy focus:outline-none">
-                <option value="ALL">All Parts (Part I, II, III)</option>
+                <option value="ALL">All Exam Parts (Part I, II, III)</option>
                 <option value="Part I">Part I — Multiple Choice (2 Credits)</option>
                 <option value="Part II">Part II — Constructed Response (2 Credits)</option>
-                <option value="Part III">Part III — Constructed Response (4 Credits)</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">AI Difficulty Target</label>
-              <select id="genDifficulty" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:border-regents-navy focus:outline-none">
-                <option value="Standard Regents">Standard Regents Level</option>
-                <option value="Foundational (Level 3)">Foundational (Level 3 Proficiency)</option>
-                <option value="Challenging (Level 5 Mastery)">Challenging (Level 5 Mastery)</option>
+                <option value="Part III">Part III — Extended Constructed Response (4 Credits)</option>
               </select>
             </div>
           </div>
 
-          <!-- AI Generate Button -->
+          <!-- Algorithmic Question Generator Button -->
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="btnGenerateAI" onclick="generateAIRegentsQuestion()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-regents-navy hover:bg-regents-navyLight text-white font-semibold text-sm shadow-sm transition cursor-pointer">
-              <svg id="genSpinner" class="hidden animate-spin h-4 w-4 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            <button onclick="generateFreshRegentsQuestion()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-regents-navy hover:bg-regents-navyLight text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" />
               </svg>
-              <svg id="genIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-              </svg>
-              <span>AI Generate New Regents Question</span>
+              <span>Generate New Practice Problem</span>
             </button>
           </div>
         </div>
 
-        <!-- Question Pagination Strip -->
+        <!-- Question Navigation Strip -->
         <div class="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-xs text-slate-600">
-            <span class="font-semibold text-regents-navy" id="practiceCounterLabel">Question 1 of 20</span>
+            <span class="font-bold text-regents-navy" id="practiceCounterLabel">Question 1 of 24</span>
             <span>•</span>
-            <span id="practiceSourceBadge" class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 font-medium text-slate-700">NYSED Archive Archetype</span>
+            <span id="practiceSourceBadge" class="px-2.5 py-0.5 rounded bg-slate-100 border border-slate-300 font-medium text-slate-700">NYSED Archive Archetype</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="prevPracticeQuestion()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+            <button onclick="prevPracticeQuestion()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
               ← Previous
             </button>
-            <button onclick="randomPracticeQuestion()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
-              Shuffle
+            <button onclick="randomPracticeQuestion()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
+              Random
             </button>
-            <button onclick="nextPracticeQuestion()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+            <button onclick="nextPracticeQuestion()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition cursor-pointer">
               Next →
             </button>
           </div>
@@ -226,86 +205,88 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 2: TIMED REGENTS EXAM SIMULATOR
+         TAB 2: TIMED REGENTS EXAM SIMULATOR
          ===================================================================== -->
     <section id="view-simulator" class="hidden space-y-6">
-      <!-- Simulator Configuration Screen -->
+      <!-- Simulator Setup Screen -->
       <div id="simSetupCard" class="regents-card rounded-xl p-6 max-w-3xl mx-auto">
         <div class="border-b border-slate-200 pb-4 mb-5">
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Official Exam Simulation</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Official Exam Simulation</span>
           <h2 class="text-2xl font-bold text-regents-navy mt-1">Timed NYS Algebra 1 Regents Practice Exam</h2>
           <p class="text-sm text-slate-600 mt-1">
-            Simulate authentic Regents exam conditions with mixed Part I (Multiple Choice) and Part II/III (Constructed Response) items, a countdown clock, and raw-to-scale Regents score conversion (Levels 1–5).
+            Practice under authentic Regents exam timing with a question navigator palette, review flags, and raw-to-scale NYS Regents score conversion (0–100 scale and Performance Levels 1–5).
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Exam Length & Format</label>
-            <select id="simLength" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">
-              <option value="8">Mini-Regents (8 Questions — 6 Part I, 2 Part II/III • 25 Mins)</option>
-              <option value="12" selected>Half-Length Regents (12 Questions — 9 Part I, 3 Part II/III • 45 Mins)</option>
-              <option value="20">Full Practice Bank (20 Questions — Mixed Parts • 75 Mins)</option>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Session Format</label>
+            <select id="simFormat" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">
+              <option value="quick10">10-Question Quick Check (Mixed Parts • 25 Mins)</option>
+              <option value="part1_24">24-Question Part I Simulation (Multiple Choice • 50 Mins)</option>
+              <option value="mixed14" selected>Mini-Regents Exam (10 Part I + 4 Part II/III • 45 Mins)</option>
             </select>
           </div>
 
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Focus Mode</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Content Focus</label>
             <select id="simFocus" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800">
-              <option value="ALL">Comprehensive Blueprint (All Domains)</option>
-              <option value="ALGEBRA">Algebra & Equations Heavy</option>
+              <option value="ALL">Full NYS Algebra 1 Blueprint (All Topics)</option>
+              <option value="ALGEBRA">Equations, Systems & Polynomials</option>
               <option value="FUNCTIONS">Functions, Quadratics & Exponentials</option>
             </select>
           </div>
         </div>
 
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 text-xs text-amber-900 space-y-1">
-          <p class="font-bold">Official NYS Regents Examination Directions:</p>
-          <p>• Part I questions are worth <strong>2 credits</strong> each. No partial credit is allowed.</p>
-          <p>• Part II questions are worth <strong>2 credits</strong> each, and Part III questions are worth <strong>4 credits</strong> each. Clearly show all algebraic steps to earn full rubric credit.</p>
-          <p>• Use the <strong>Reference Sheet</strong> and <strong>Grapher</strong> buttons in the top bar at any time.</p>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 text-xs text-amber-950 space-y-1">
+          <p class="font-bold">NYS Regents Examination Directions:</p>
+          <p>• Part I multiple-choice questions are worth <strong>2 credits</strong> each. No partial credit is allowed.</p>
+          <p>• Part II questions are worth <strong>2 credits</strong> each, and Part III questions are worth <strong>4 credits</strong> each. Show all algebraic steps clearly.</p>
+          <p>• Open the <strong>Reference Sheet</strong> or <strong>Graphing Calculator</strong> from the top bar at any time.</p>
         </div>
 
-        <button onclick="startRegentsSimulation()" class="w-full py-3 rounded-xl bg-regents-navy hover:bg-regents-navyLight text-white font-bold text-base shadow-md transition">
-          Begin Timed Regents Examination
+        <button onclick="startRegentsSimulation()" class="w-full py-3 rounded-xl bg-regents-navy hover:bg-regents-navyLight text-white font-bold text-base shadow-md transition cursor-pointer">
+          Start Timed Regents Exam
         </button>
       </div>
 
       <!-- Active Exam Workspace -->
       <div id="simActiveWorkspace" class="hidden space-y-5">
-        <!-- Sticky Exam Status Bar -->
         <div class="regents-card rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-4">
             <div class="px-3.5 py-2 rounded-lg bg-regents-navy text-white font-mono text-lg font-bold tracking-wider flex items-center gap-2">
-              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span id="simTimerDisplay">45:00</span>
             </div>
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Exam Progress</div>
-              <div class="text-sm font-bold text-regents-navy" id="simProgressText">Question 1 of 12</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Item</div>
+              <div class="text-sm font-bold text-regents-navy" id="simProgressText">Question 1 of 14</div>
             </div>
           </div>
 
-          <!-- Question Palette -->
+          <!-- Question Navigator Palette -->
           <div id="simPalette" class="flex flex-wrap items-center gap-1.5"></div>
 
-          <button onclick="submitRegentsSimulation()" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow-sm transition">
-            Submit Exam for Scoring
+          <button onclick="submitRegentsSimulation()" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+            Submit Exam
           </button>
         </div>
 
-        <!-- Current Simulator Question Card -->
+        <!-- Current Question Card -->
         <div id="simQuestionArea"></div>
 
-        <!-- Simulator Navigation -->
-        <div class="flex items-center justify-between">
-          <button onclick="simNavigate(-1)" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700">
-            ← Previous Question
+        <!-- Bottom Simulator Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="simNavigate(-1)" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 cursor-pointer">
+            ← Previous
           </button>
-          <button onclick="simNavigate(1)" class="px-4 py-2 rounded-lg bg-regents-navy hover:bg-regents-navyLight text-white text-sm font-semibold">
-            Save & Next Question →
+          <button id="btnFlagSimQuestion" onclick="toggleSimFlag()" class="px-4 py-2 rounded-lg border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-semibold cursor-pointer">
+            ⚑ Flag for Review
+          </button>
+          <button onclick="simNavigate(1)" class="px-4 py-2 rounded-lg bg-regents-navy hover:bg-regents-navyLight text-white text-sm font-semibold cursor-pointer">
+            Next Question →
           </button>
         </div>
       </div>
@@ -315,22 +296,22 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 3: TOPIC MASTERY & ANALYTICS
+         TAB 3: MASTERY & PROGRESS TRACKER
          ===================================================================== -->
     <section id="view-analytics" class="hidden space-y-6">
       <div class="regents-card rounded-xl p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">NYS Next Generation Learning Standards</span>
-            <h2 class="text-2xl font-bold text-regents-navy mt-1">Domain Mastery & Regents Readiness</h2>
-            <p class="text-sm text-slate-600 mt-1">Track your earned credits across every NYS Algebra 1 Regents content domain and target your lowest-performing standard.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Student Progress Report</span>
+            <h2 class="text-2xl font-bold text-regents-navy mt-1">NYS Algebra 1 Domain Mastery</h2>
+            <p class="text-sm text-slate-600 mt-1">Track your credits earned across every NYS Algebra 1 domain and practice your lowest-scoring topic.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="drillWeakestTopic()" class="px-4 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow-sm transition">
-              Drill Weakest Topic →
+            <button onclick="drillWeakestTopic()" class="px-4 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+              Practice Weakest Topic →
             </button>
-            <button onclick="resetAnalytics()" class="px-3 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition">
-              Reset Stats
+            <button onclick="resetAnalytics()" class="px-3 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition cursor-pointer">
+              Reset Progress
             </button>
           </div>
         </div>
@@ -338,7 +319,7 @@
         <!-- Summary KPIs -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-semibold uppercase text-slate-500">Questions Attempted</div>
+            <div class="text-xs font-semibold uppercase text-slate-500">Questions Completed</div>
             <div id="statTotalAttempted" class="text-3xl font-bold text-regents-navy mt-1">0</div>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
@@ -347,7 +328,7 @@
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-semibold uppercase text-slate-500">Projected Regents Level</div>
-            <div id="statProjectedLevel" class="text-xl font-bold text-amber-700 mt-1.5">Take a practice question</div>
+            <div id="statProjectedLevel" class="text-lg font-bold text-amber-800 mt-2">Complete a question to project</div>
           </div>
         </div>
 
@@ -362,7 +343,7 @@
   <footer class="bg-white border-t border-slate-200 py-4 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
       <div>Modeled after official New York State Education Department (NYSED) Algebra I Regents Examinations.</div>
-      <div>Supports KaTeX math rendering, NYS 2- & 4-credit rubric grading, and AI question synthesis.</div>
+      <div>Self-contained classroom edition • All progress is saved automatically in your browser.</div>
     </div>
   </footer>
 
@@ -370,13 +351,13 @@
        MODAL 1: OFFICIAL NYS HIGH SCHOOL MATH REFERENCE SHEET
        ===================================================================== -->
   <div id="refSheetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-300">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-300">
       <div class="bg-regents-navy text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10">
         <div>
           <div class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">The University of the State of New York</div>
           <h3 class="text-lg font-bold">High School Mathematics Reference Sheet (Algebra I)</h3>
         </div>
-        <button onclick="closeModal('refSheetModal')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">✕</button>
+        <button onclick="closeModal('refSheetModal')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">✕</button>
       </div>
 
       <div class="p-6 space-y-6 text-sm text-slate-800">
@@ -437,77 +418,103 @@
             </div>
           </div>
         </div>
+
+        <!-- Area & Volume Reference -->
+        <div>
+          <h4 class="font-bold text-regents-navy uppercase tracking-wider text-xs border-b border-slate-200 pb-1.5 mb-3">Area & Volume</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="space-y-1">
+              <p>Triangle: $A = \frac{1}{2}bh$</p>
+              <p>Parallelogram: $A = bh$</p>
+              <p>Circle: $A = \pi r^2$, Circumference: $C = \pi d$ or $C = 2\pi r$</p>
+            </div>
+            <div class="space-y-1">
+              <p>General Prisms & Cylinder: $V = Bh$</p>
+              <p>Pyramid & Cone: $V = \frac{1}{3}Bh$</p>
+              <p>Sphere: $V = \frac{4}{3}\pi r^3$</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       MODAL 2: INTERACTIVE FUNCTION GRAPHER & SCRATCHPAD
+       MODAL 2: INTERACTIVE GRAPHING CALCULATOR (3 FUNCTIONS + WINDOW + TABLE)
        ===================================================================== -->
   <div id="grapherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-300">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-300">
       <div class="bg-regents-navy text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10">
         <div>
           <div class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Student Graphing Utility</div>
-          <h3 class="text-lg font-bold">Function Grapher, Table of Values & Scratchpad</h3>
+          <h3 class="text-lg font-bold">Multi-Function Grapher, Table of Values & Intersection Finder</h3>
         </div>
-        <button onclick="closeModal('grapherModal')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">✕</button>
+        <button onclick="closeModal('grapherModal')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">✕</button>
       </div>
 
       <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Function Inputs & Table -->
+        <!-- Left Controls: 3 Functions, Window Bounds, Table -->
         <div class="lg:col-span-5 space-y-4">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div>
-              <label class="block text-xs font-bold text-blue-700 mb-1">$f_1(x) =$ (Blue Curve)</label>
+              <label class="block text-xs font-bold text-blue-700 mb-0.5">$f(x) =$ (Blue)</label>
               <input id="func1Input" type="text" value="x^2 - 4" placeholder="e.g., x^2 - 4" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-amber-700 mb-1">$f_2(x) =$ (Amber Curve, optional)</label>
+              <label class="block text-xs font-bold text-amber-700 mb-0.5">$g(x) =$ (Amber)</label>
               <input id="func2Input" type="text" value="2*x - 1" placeholder="e.g., 2*x - 1" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-sm" />
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="drawGrapher()" class="flex-1 py-2 rounded-lg bg-regents-navy hover:bg-regents-navyLight text-white text-xs font-bold transition">
+            <div>
+              <label class="block text-xs font-bold text-emerald-700 mb-0.5">$h(x) =$ (Green, optional)</label>
+              <input id="func3Input" type="text" value="" placeholder="e.g., abs(x) - 2" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 font-mono text-sm" />
+            </div>
+
+            <!-- Window Zoom Controls -->
+            <div class="pt-1 flex items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-slate-600">Grid Window:</label>
+              <select id="graphWindowRange" onchange="drawGrapher()" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800">
+                <option value="6">Zoom In (-6 to 6)</option>
+                <option value="10" selected>Standard (-10 to 10)</option>
+                <option value="20">Zoom Out (-20 to 20)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button onclick="drawGrapher()" class="flex-1 py-2 rounded-lg bg-regents-navy hover:bg-regents-navyLight text-white text-xs font-bold transition cursor-pointer">
                 Plot Functions
               </button>
-              <button onclick="resetGrapherInputs()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+              <button onclick="resetGrapherInputs()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 cursor-pointer">
                 Reset
               </button>
             </div>
-            <p class="text-[11px] text-slate-500">Supports <code>x^2</code>, <code>sqrt(x)</code>, <code>abs(x)</code>, <code>2^x</code>, fractions, and parentheses.</p>
           </div>
 
-          <!-- Table of Values -->
+          <!-- Dynamic Table of Values -->
           <div class="border border-slate-200 rounded-xl overflow-hidden">
-            <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 border-b border-slate-200">Table of Values ($x = -4$ to $4$)</div>
-            <div class="max-h-48 overflow-y-auto">
+            <div class="bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 border-b border-slate-200">Table of Values ($x = -5$ to $5$)</div>
+            <div class="max-h-52 overflow-y-auto">
               <table class="w-full text-xs text-center font-mono">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
                   <tr>
                     <th class="py-1.5 px-2">x</th>
-                    <th class="py-1.5 px-2 text-blue-700">f₁(x)</th>
-                    <th class="py-1.5 px-2 text-amber-700">f₂(x)</th>
+                    <th class="py-1.5 px-2 text-blue-700">f(x)</th>
+                    <th class="py-1.5 px-2 text-amber-700">g(x)</th>
+                    <th class="py-1.5 px-2 text-emerald-700">h(x)</th>
                   </tr>
                 </thead>
                 <tbody id="graphTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
-
-          <!-- Quick Scratchpad -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Algebra Scratchpad</label>
-            <textarea rows="3" placeholder="Use this space for intermediate algebra calculations..." class="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-mono focus:border-regents-navy focus:outline-none"></textarea>
-          </div>
         </div>
 
-        <!-- Right: Coordinate Plane Canvas -->
+        <!-- Right: Coordinate Plane Canvas & Intercepts/Intersections -->
         <div class="lg:col-span-7 flex flex-col">
           <div class="border border-slate-300 rounded-xl bg-white p-2 flex-grow flex items-center justify-center">
             <canvas id="graphCanvas" class="w-full h-80 sm:h-96 rounded-lg"></canvas>
           </div>
-          <div id="graphIntersectionNote" class="mt-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
-            Grid window: $-10 \le x \le 10$, $-10 \le y \le 10$.
+          <div id="graphIntersectionNote" class="mt-2.5 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
+            Window: $-10 \le x \le 10$, $-10 \le y \le 10$.
           </div>
         </div>
       </div>
@@ -515,14 +522,14 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION LOGIC & AUTHENTIC NYS REGENTS QUESTION BANK
+       APPLICATION SCRIPT (100% SELF-CONTAINED — ZERO API KEYS REQUIRED)
        ===================================================================== -->
   <script>
     // -------------------------------------------------------------------------
-    // 1. AUTHENTIC NYS ALGEBRA 1 REGENTS QUESTION BANK (20 Verified Questions)
-    //    Modeled directly after NYSED Algebra I Regents Exams (2018–2026)
+    // 1. CURATED BANK OF 24 AUTHENTIC NYS ALGEBRA 1 REGENTS QUESTIONS
+    //    Modeled directly after past NYSED exams (nysedregents.org/algebraone/)
     // -------------------------------------------------------------------------
-    const BUILTIN_QUESTIONS = [
+    const ARCHIVE_QUESTIONS = [
       {
         id: "REG-2024-06-Q01",
         source: "June 2024 Regents Archetype • Q1",
@@ -531,23 +538,18 @@
         topic: "Linear Equations & Inequalities",
         standard: "A-REI.B.3",
         prompt: "What is the value of $x$ in the equation $\\frac{3}{4}(x - 8) = 12$?",
-        choices: [
-          "$8$",
-          "$16$",
-          "$24$",
-          "$26\\frac{2}{3}$"
-        ],
+        choices: ["$8$", "$16$", "$24$", "$26\\frac{2}{3}$"],
         correctIndex: 2,
         solutionSteps: [
-          "Multiply both sides of the equation by $\\frac{4}{3}$ to eliminate the fraction: $x - 8 = 12 \\cdot \\frac{4}{3}$.",
+          "Multiply both sides by $\\frac{4}{3}$ to eliminate the fraction: $x - 8 = 12 \\cdot \\frac{4}{3}$.",
           "Simplify the right side: $x - 8 = 16$.",
           "Add $8$ to both sides: $x = 16 + 8 = 24$."
         ],
         distractorAnalysis: [
-          "Choice (1) is incorrect: results from forgetting to distribute $\\frac{3}{4}$ to $-8$ ($\\frac{3}{4}x - 8 = 12$ gives $x = 26\\frac{2}{3}$, or $16 - 8 = 8$).",
-          "Choice (2) is incorrect: $16$ is the value of $(x - 8)$, before adding $8$ to isolate $x$.",
+          "Choice (1) is incorrect: results from subtracting $8$ from $16$ instead of adding $8$.",
+          "Choice (2) is incorrect: $16$ is the value of $(x - 8)$ before adding $8$ to isolate $x$.",
           "Choice (3) is correct: $\\frac{3}{4}(24 - 8) = \\frac{3}{4}(16) = 12$.",
-          "Choice (4) is incorrect: results from solving $\\frac{3}{4}x - 8 = 12$ without distributing to $-8$."
+          "Choice (4) is incorrect: results from failing to distribute $\\frac{3}{4}$ to $-8$."
         ],
         rubric: "2 credits for selecting choice (3). 0 credits otherwise."
       },
@@ -568,14 +570,14 @@
         correctIndex: 1,
         solutionSteps: [
           "Start with $V = \\frac{1}{3}\\pi r^2 h$.",
-          "Multiply both sides by $3$ to clear the fraction: $3V = \\pi r^2 h$.",
-          "Divide both sides by $\\pi r^2$ to isolate $h$: $h = \\frac{3V}{\\pi r^2}$."
+          "Multiply both sides by $3$: $3V = \\pi r^2 h$.",
+          "Divide both sides by $\\pi r^2$: $h = \\frac{3V}{\\pi r^2}$."
         ],
         distractorAnalysis: [
           "Choice (1) is incorrect: divides by $3$ instead of multiplying by $3$.",
-          "Choice (2) is correct: multiplying by $3$ and dividing by $\\pi r^2$ yields $h = \\frac{3V}{\\pi r^2}$.",
+          "Choice (2) is correct: multiplying by $3$ and dividing by $\\pi r^2$ isolates $h$.",
           "Choice (3) is incorrect: subtracts $\\pi r^2$ instead of dividing.",
-          "Choice (4) is incorrect: takes the reciprocal of the correct expression."
+          "Choice (4) is incorrect: takes the reciprocal of the correct fraction."
         ],
         rubric: "2 credits for selecting choice (2). 0 credits otherwise."
       },
@@ -587,24 +589,46 @@
         topic: "Linear Equations & Inequalities",
         standard: "A-REI.B.3",
         prompt: "Which inequality represents the solution set to $4 - 3x > 19$?",
-        choices: [
-          "$x > -5$",
-          "$x < -5$",
-          "$x > 5$",
-          "$x < 5$"
-        ],
+        choices: ["$x > -5$", "$x < -5$", "$x > 5$", "$x < 5$"],
         correctIndex: 1,
         solutionSteps: [
           "Subtract $4$ from both sides: $-3x > 15$.",
-          "Divide both sides by $-3$ and reverse the inequality sign: $x < -5$."
+          "Divide both sides by $-3$ and reverse the inequality symbol: $x < -5$."
         ],
         distractorAnalysis: [
-          "Choice (1) is incorrect: forgets to reverse the inequality symbol when dividing by $-3$.",
-          "Choice (2) is correct: dividing by a negative number flips $>$ to $<$, giving $x < -5$.",
-          "Choice (3) is incorrect: sign error ($15 / -3 = -5$, not $5$) and forgot to flip sign.",
+          "Choice (1) is incorrect: forgets to reverse the inequality sign when dividing by $-3$.",
+          "Choice (2) is correct: dividing by a negative number flips $>$ to $<$, yielding $x < -5$.",
+          "Choice (3) is incorrect: sign error ($15 \\div -3 = -5$) and forgot to flip the sign.",
           "Choice (4) is incorrect: sign error when dividing $15$ by $-3$."
         ],
         rubric: "2 credits for selecting choice (2). 0 credits otherwise."
+      },
+      {
+        id: "REG-2022-06-Q02",
+        source: "June 2022 Regents Archetype • Q2",
+        part: "Part I",
+        credits: 2,
+        topic: "Linear Equations & Inequalities",
+        standard: "N-Q.A.1",
+        prompt: "A construction company uses the function $p(w) = 45w + 120$ to calculate the total charge, in dollars, for a plumbing repair that takes $w$ hours. What does the number $120$ represent in this context?",
+        choices: [
+          "The hourly labor rate",
+          "The total number of hours worked",
+          "The fixed service call fee before any hours are worked",
+          "The maximum cost of any repair"
+        ],
+        correctIndex: 2,
+        solutionSteps: [
+          "Compare $p(w) = 45w + 120$ to slope-intercept form $y = mx + b$.",
+          "At $w = 0$ hours, $p(0) = 45(0) + 120 = 120$, which represents the initial flat service fee."
+        ],
+        distractorAnalysis: [
+          "Choice (1) is incorrect: $45$ is the slope (hourly rate), not $120$.",
+          "Choice (2) is incorrect: $w$ represents the number of hours worked.",
+          "Choice (3) is correct: the $y$-intercept $120$ is the starting fixed fee at $w = 0$.",
+          "Choice (4) is incorrect: linear functions with positive slope do not have a fixed maximum."
+        ],
+        rubric: "2 credits for selecting choice (3). 0 credits otherwise."
       },
       {
         id: "REG-2023-06-Q09",
@@ -613,27 +637,44 @@
         credits: 2,
         topic: "Systems of Equations & Inequalities",
         standard: "A-CED.A.3",
-        prompt: "At a school play, student tickets cost $\\$5$ each and adult tickets cost $\\$9$ each. A total of $140$ tickets were sold, and the total revenue was $\\$980$. If $s$ represents the number of student tickets sold and $a$ represents the number of adult tickets sold, how many adult tickets were sold?",
-        choices: [
-          "$45$",
-          "$55$",
-          "$70$",
-          "$85$"
-        ],
+        prompt: "At a school play, student tickets cost $\\$5$ each and adult tickets cost $\\$9$ each. A total of $140$ tickets were sold, and the total revenue was $\\$980$. How many adult tickets were sold?",
+        choices: ["$45$", "$55$", "$70$", "$85$"],
         correctIndex: 2,
         solutionSteps: [
-          "Write the system of equations: $s + a = 140$ and $5s + 9a = 980$.",
-          "Solve the first equation for $s$: $s = 140 - a$.",
-          "Substitute into the second equation: $5(140 - a) + 9a = 980 \\implies 700 - 5a + 9a = 980$.",
-          "Combine like terms: $4a = 280 \\implies a = 70$ adult tickets."
+          "Write the system: $s + a = 140$ and $5s + 9a = 980$.",
+          "Substitute $s = 140 - a$ into the revenue equation: $5(140 - a) + 9a = 980$.",
+          "Simplify: $700 + 4a = 980 \\implies 4a = 280 \\implies a = 70$ adult tickets."
         ],
         distractorAnalysis: [
           "Choice (1) is incorrect: results from $980 - 700 = 180$ instead of $280$.",
           "Choice (2) is incorrect: arithmetic error when subtracting $700$ from $980$.",
           "Choice (3) is correct: $70$ adult tickets ($\\$630$) + $70$ student tickets ($\\$350$) = $\\$980$.",
-          "Choice (4) is incorrect: solves $5a + 9(140 - a) = 980$ by swapping variables."
+          "Choice (4) is incorrect: swaps the ticket prices between students and adults."
         ],
         rubric: "2 credits for selecting choice (3). 0 credits otherwise."
+      },
+      {
+        id: "REG-2024-01-Q10",
+        source: "January 2024 Regents Archetype • Q10",
+        part: "Part I",
+        credits: 2,
+        topic: "Systems of Equations & Inequalities",
+        standard: "A-REI.C.6",
+        prompt: "What is the solution to the system of equations below?\n$$2x + y = 7$$\n$$x - 2y = 6$$",
+        choices: ["$(4, -1)$", "$(2, 3)$", "$(-1, 4)$", "$(3, 1)$"],
+        correctIndex: 0,
+        solutionSteps: [
+          "Multiply the first equation by $2$: $4x + 2y = 14$.",
+          "Add to the second equation: $(4x + 2y) + (x - 2y) = 14 + 6 \\implies 5x = 20 \\implies x = 4$.",
+          "Substitute $x = 4$ into $2x + y = 7$: $2(4) + y = 7 \\implies y = -1$. Solution: $(4, -1)$."
+        ],
+        distractorAnalysis: [
+          "Choice (1) is correct: $2(4) + (-1) = 7$ and $4 - 2(-1) = 6$.",
+          "Choice (2) is incorrect: satisfies $2x + y = 7$, but $2 - 2(3) = -4 \\neq 6$.",
+          "Choice (3) is incorrect: reverses the $x$- and $y$-coordinates.",
+          "Choice (4) is incorrect: satisfies $2x + y = 7$, but $3 - 2(1) = 1 \\neq 6$."
+        ],
+        rubric: "2 credits for selecting choice (1). 0 credits otherwise."
       },
       {
         id: "REG-2024-06-Q11",
@@ -651,12 +692,11 @@
         ],
         correctIndex: 1,
         solutionSteps: [
-          "First factor out the greatest common factor (GCF), which is $2$: $2(x^2 - 9)$.",
-          "Recognize $x^2 - 9$ as a difference of two perfect squares: $a^2 - b^2 = (a + b)(a - b)$.",
-          "Factor completely: $2(x + 3)(x - 3)$."
+          "Factor out the greatest common factor (GCF) of $2$: $2(x^2 - 9)$.",
+          "Factor $x^2 - 9$ as a difference of two perfect squares: $2(x + 3)(x - 3)$."
         ],
         distractorAnalysis: [
-          "Choice (1) is incorrect: $2(x - 3)^2 = 2(x^2 - 6x + 9) = 2x^2 - 12x + 18$.",
+          "Choice (1) is incorrect: $2(x - 3)^2 = 2x^2 - 12x + 18$.",
           "Choice (2) is correct: $2(x + 3)(x - 3) = 2(x^2 - 9) = 2x^2 - 18$.",
           "Choice (3) is incorrect: expands to $2x^2 - 9x - 18$.",
           "Choice (4) is incorrect: forgets to take the square root of $9$."
@@ -679,43 +719,66 @@
         ],
         correctIndex: 2,
         solutionSteps: [
-          "Write the subtraction carefully in order: $(7x^2 + 2x - 6) - (3x^2 - 5x + 2)$.",
-          "Distribute the negative sign to every term in the second polynomial: $7x^2 + 2x - 6 - 3x^2 + 5x - 2$.",
-          "Combine like terms: $(7x^2 - 3x^2) + (2x + 5x) + (-6 - 2) = 4x^2 + 7x - 8$."
+          "Set up the subtraction in order: $(7x^2 + 2x - 6) - (3x^2 - 5x + 2)$.",
+          "Distribute the negative sign: $7x^2 + 2x - 6 - 3x^2 + 5x - 2$.",
+          "Combine like terms: $4x^2 + 7x - 8$."
         ],
         distractorAnalysis: [
           "Choice (1) is incorrect: subtracts in the reverse order: $(3x^2 - 5x + 2) - (7x^2 + 2x - 6)$.",
           "Choice (2) is incorrect: adds the two polynomials instead of subtracting them.",
-          "Choice (3) is correct: properly distributes the negative sign across all three terms.",
+          "Choice (3) is correct: distributes the negative sign properly across all three terms.",
           "Choice (4) is incorrect: fails to distribute the negative sign to $+2$ ($-6 + 2 = -4$)."
         ],
         rubric: "2 credits for selecting choice (3). 0 credits otherwise."
+      },
+      {
+        id: "REG-2023-01-Q08",
+        source: "January 2023 Regents Archetype • Q8",
+        part: "Part I",
+        credits: 2,
+        topic: "Polynomials & Factoring",
+        standard: "A-APR.A.1",
+        prompt: "Which expression is equivalent to $(2x - 3)^2 - (x + 4)$?",
+        choices: [
+          "$4x^2 - 13x + 5$",
+          "$4x^2 - x + 5$",
+          "$4x^2 - 13x + 13$",
+          "$4x^2 - x + 13$"
+        ],
+        correctIndex: 0,
+        solutionSteps: [
+          "Expand $(2x - 3)^2 = (2x - 3)(2x - 3) = 4x^2 - 12x + 9$.",
+          "Subtract $(x + 4)$: $4x^2 - 12x + 9 - x - 4$.",
+          "Combine like terms: $4x^2 - 13x + 5$."
+        ],
+        distractorAnalysis: [
+          "Choice (1) is correct: expands the binomial square completely and distributes the minus sign.",
+          "Choice (2) is incorrect: forgets the middle term $-12x$ when squaring $(2x - 3)$.",
+          "Choice (3) is incorrect: adds $4$ instead of subtracting $4$ ($9 + 4 = 13$).",
+          "Choice (4) is incorrect: omits the middle term $-12x$ and fails to subtract $4$."
+        ],
+        rubric: "2 credits for selecting choice (1). 0 credits otherwise."
       },
       {
         id: "REG-2024-01-Q12",
         source: "January 2024 Regents Archetype • Q12",
         part: "Part I",
         credits: 2,
-        topic: "Quadratic Functions & Equations",
+        topic: "Quadratic Equations & Functions",
         standard: "F-IF.C.8a",
-        prompt: "What are the coordinates of the vertex of the parabola defined by the equation $f(x) = x^2 - 6x + 5$?",
-        choices: [
-          "$(-3, 32)$",
-          "$(3, -4)$",
-          "$(-6, 5)$",
-          "$(3, 4)$"
-        ],
+        prompt: "What are the coordinates of the vertex of the parabola defined by $f(x) = x^2 - 6x + 5$?",
+        choices: ["$(-3, 32)$", "$(3, -4)$", "$(-6, 5)$", "$(3, 4)$"],
         correctIndex: 1,
         solutionSteps: [
-          "Use the axis of symmetry formula $x = -\\frac{b}{2a}$ with $a = 1$ and $b = -6$: $x = -\\frac{-6}{2(1)} = 3$.",
-          "Substitute $x = 3$ back into $f(x)$ to find the $y$-coordinate: $f(3) = (3)^2 - 6(3) + 5 = 9 - 18 + 5 = -4$.",
-          "Thus, the vertex is $(3, -4)$."
+          "Find the axis of symmetry: $x = -\\frac{b}{2a} = -\\frac{-6}{2(1)} = 3$.",
+          "Evaluate $f(3) = 3^2 - 6(3) + 5 = 9 - 18 + 5 = -4$.",
+          "The vertex is $(3, -4)$."
         ],
         distractorAnalysis: [
           "Choice (1) is incorrect: uses $x = -3$ instead of $x = +3$.",
           "Choice (2) is correct: axis of symmetry $x = 3$ and $f(3) = -4$.",
-          "Choice (3) is incorrect: uses the coefficient $b = -6$ and constant $c = 5$.",
-          "Choice (4) is incorrect: sign error when computing $9 - 18 + 5$."
+          "Choice (3) is incorrect: reads $b = -6$ and $c = 5$ directly as coordinates.",
+          "Choice (4) is incorrect: sign error when simplifying $9 - 18 + 5$."
         ],
         rubric: "2 credits for selecting choice (2). 0 credits otherwise."
       },
@@ -724,7 +787,7 @@
         source: "June 2023 Regents Archetype • Q15",
         part: "Part I",
         credits: 2,
-        topic: "Quadratic Functions & Equations",
+        topic: "Quadratic Equations & Functions",
         standard: "A-REI.B.4b",
         prompt: "What are the roots of the equation $x^2 - 4x - 1 = 0$?",
         choices: [
@@ -735,16 +798,15 @@
         ],
         correctIndex: 0,
         solutionSteps: [
-          "Apply the quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ with $a = 1, b = -4, c = -1$.",
-          "$x = \\frac{-(-4) \\pm \\sqrt{(-4)^2 - 4(1)(-1)}}{2(1)} = \\frac{4 \\pm \\sqrt{16 + 4}}{2} = \\frac{4 \\pm \\sqrt{20}}{2}$.",
-          "Simplify the radical: $\\sqrt{20} = \\sqrt{4 \\cdot 5} = 2\\sqrt{5}$.",
-          "Divide numerator and denominator by $2$: $x = \\frac{4 \\pm 2\\sqrt{5}}{2} = 2 \\pm \\sqrt{5}$."
+          "Use the Quadratic Formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ with $a = 1, b = -4, c = -1$.",
+          "$x = \\frac{4 \\pm \\sqrt{(-4)^2 - 4(1)(-1)}}{2(1)} = \\frac{4 \\pm \\sqrt{20}}{2}$.",
+          "Simplify $\\sqrt{20} = 2\\sqrt{5}$ and divide by $2$: $x = 2 \\pm \\sqrt{5}$."
         ],
         distractorAnalysis: [
           "Choice (1) is correct: $2 \\pm \\sqrt{5}$.",
           "Choice (2) is incorrect: uses $-b = -4$ instead of $+4$.",
           "Choice (3) is incorrect: computes $16 - 4 = 12$ instead of $16 - (-4) = 20$.",
-          "Choice (4) is incorrect: forgets to divide by $2a = 2$."
+          "Choice (4) is incorrect: forgets to divide the numerator by $2a = 2$."
         ],
         rubric: "2 credits for selecting choice (1). 0 credits otherwise."
       },
@@ -753,9 +815,9 @@
         source: "June 2024 Regents Archetype • Q14",
         part: "Part I",
         credits: 2,
-        topic: "Exponential Growth & Decay",
+        topic: "Exponential Functions",
         standard: "F-LE.B.5",
-        prompt: "The value of a car, $V(t)$, after $t$ years is modeled by the function $V(t) = 24,500(0.86)^t$. Which statement is a correct interpretation of this function?",
+        prompt: "The value of a car, $V(t)$, after $t$ years is modeled by $V(t) = 24,500(0.86)^t$. Which statement is a correct interpretation of this function?",
         choices: [
           "The car's value increases by $86\\%$ each year.",
           "The car's value decreases by $86\\%$ each year.",
@@ -764,15 +826,14 @@
         ],
         correctIndex: 2,
         solutionSteps: [
-          "Compare $V(t) = 24,500(0.86)^t$ to the exponential decay form $V(t) = a(1 - r)^t$.",
-          "The initial value is $a = \\$24,500$.",
-          "The decay factor is $1 - r = 0.86$, so $r = 1 - 0.86 = 0.14 = 14\\%$ annual decrease."
+          "Compare $V(t) = 24,500(0.86)^t$ to $V(t) = a(1 - r)^t$.",
+          "Since $1 - r = 0.86$, the annual decay rate is $r = 1 - 0.86 = 0.14 = 14\\%$."
         ],
         distractorAnalysis: [
-          "Choice (1) is incorrect: since the base $0.86 < 1$, the function represents decay, not growth.",
-          "Choice (2) is incorrect: $0.86$ is the retention factor ($86\\%$ remaining), not the percent lost.",
-          "Choice (3) is correct: $1 - 0.86 = 0.14$, which is a $14\\%$ decrease per year.",
-          "Choice (4) is incorrect: $\\$21,070$ is the value after $t = 1$ year, not the initial value at $t = 0$."
+          "Choice (1) is incorrect: base $0.86 < 1$ indicates exponential decay, not growth.",
+          "Choice (2) is incorrect: $86\\%$ is the value retained each year, not the percent lost.",
+          "Choice (3) is correct: $1 - 0.86 = 0.14$, which is a $14\\%$ annual decrease.",
+          "Choice (4) is incorrect: $\\$21,070$ is the car's value after $1$ year, not at $t = 0$."
         ],
         rubric: "2 credits for selecting choice (3). 0 credits otherwise."
       },
@@ -781,7 +842,7 @@
         source: "August 2023 Regents Archetype • Q16",
         part: "Part I",
         credits: 2,
-        topic: "Exponential Growth & Decay",
+        topic: "Exponential Functions",
         standard: "A-CED.A.1",
         prompt: "A population of $1,200$ bacteria doubles every $3$ hours. Which equation models the number of bacteria, $P(t)$, after $t$ hours?",
         choices: [
@@ -792,15 +853,14 @@
         ],
         correctIndex: 1,
         solutionSteps: [
-          "The initial amount is $a = 1200$ and the growth base (doubling) is $b = 2$.",
-          "Since the population doubles once every $3$ hours, the number of doubling periods in $t$ hours is $\\frac{t}{3}$.",
-          "Therefore, $P(t) = 1200(2)^{\\frac{t}{3}}$."
+          "Initial amount $a = 1200$ and doubling factor $b = 2$.",
+          "In $t$ hours, the number of $3$-hour doubling periods is $\\frac{t}{3}$, giving $P(t) = 1200(2)^{\\frac{t}{3}}$."
         ],
         distractorAnalysis: [
-          "Choice (1) is incorrect: exponent $3t$ would triple the number of doublings per hour instead of once every $3$ hours.",
+          "Choice (1) is incorrect: exponent $3t$ doubles the population $3$ times per hour.",
           "Choice (2) is correct: at $t = 3$, $P(3) = 1200(2)^1 = 2400$.",
-          "Choice (3) is incorrect: swaps the growth factor $2$ and the time period $3$.",
-          "Choice (4) is incorrect: models linear growth instead of exponential growth."
+          "Choice (3) is incorrect: swaps the growth factor $2$ and the period $3$.",
+          "Choice (4) is incorrect: represents linear growth instead of exponential growth."
         ],
         rubric: "2 credits for selecting choice (2). 0 credits otherwise."
       },
@@ -809,25 +869,19 @@
         source: "January 2024 Regents Archetype • Q3",
         part: "Part I",
         credits: 2,
-        topic: "Functions, Domain & Rate of Change",
+        topic: "Functions & Sequences",
         standard: "F-IF.B.6",
-        prompt: "Given the function $g(x) = x^2 + 3x - 2$, what is the average rate of change of $g(x)$ over the interval $-1 \\le x \\le 3$?",
-        choices: [
-          "$5$",
-          "$10$",
-          "$20$",
-          "$-4$"
-        ],
+        prompt: "Given $g(x) = x^2 + 3x - 2$, what is the average rate of change of $g(x)$ over the interval $-1 \\le x \\le 3$?",
+        choices: ["$5$", "$10$", "$20$", "$-4$"],
         correctIndex: 0,
         solutionSteps: [
-          "Compute $g(-1) = (-1)^2 + 3(-1) - 2 = 1 - 3 - 2 = -4$.",
-          "Compute $g(3) = (3)^2 + 3(3) - 2 = 9 + 9 - 2 = 16$.",
-          "Apply the average rate of change formula: $\\frac{g(3) - g(-1)}{3 - (-1)} = \\frac{16 - (-4)}{4} = \\frac{20}{4} = 5$."
+          "Compute $g(-1) = (-1)^2 + 3(-1) - 2 = -4$ and $g(3) = 3^2 + 3(3) - 2 = 16$.",
+          "Average rate of change $= \\frac{g(3) - g(-1)}{3 - (-1)} = \\frac{16 - (-4)}{4} = \\frac{20}{4} = 5$."
         ],
         distractorAnalysis: [
           "Choice (1) is correct: $\\frac{16 - (-4)}{3 - (-1)} = \\frac{20}{4} = 5$.",
-          "Choice (2) is incorrect: divides $20$ by $2$ ($3 - 1$) instead of $4$ ($3 - (-1)$).",
-          "Choice (3) is incorrect: $20$ is the total change $g(3) - g(-1)$ without dividing by $\\Delta x$.",
+          "Choice (2) is incorrect: divides $20$ by $2$ instead of $4$.",
+          "Choice (3) is incorrect: $20$ is the net change $g(3) - g(-1)$ without dividing by $\\Delta x$.",
           "Choice (4) is incorrect: $-4$ is just the value of $g(-1)$."
         ],
         rubric: "2 credits for selecting choice (1). 0 credits otherwise."
@@ -837,23 +891,17 @@
         source: "June 2023 Regents Archetype • Q18",
         part: "Part I",
         credits: 2,
-        topic: "Functions, Domain & Rate of Change",
+        topic: "Functions & Sequences",
         standard: "F-IF.A.1",
         prompt: "If $f(x) = \\sqrt{2x - 6}$, what is the domain of $f(x)$ over the set of real numbers?",
-        choices: [
-          "$x \\ge 0$",
-          "$x \\ge 3$",
-          "$x \\le 3$",
-          "$x > 6$"
-        ],
+        choices: ["$x \\ge 0$", "$x \\ge 3$", "$x \\le 3$", "$x > 6$"],
         correctIndex: 1,
         solutionSteps: [
-          "For a square root function to output real numbers, the radicand must be greater than or equal to zero.",
-          "Set up the inequality: $2x - 6 \\ge 0$.",
+          "The expression inside a square root must be non-negative: $2x - 6 \\ge 0$.",
           "Solve for $x$: $2x \\ge 6 \\implies x \\ge 3$."
         ],
         distractorAnalysis: [
-          "Choice (1) is incorrect: at $x = 0$, $f(0) = \\sqrt{-6}$, which is not a real number.",
+          "Choice (1) is incorrect: at $x = 0$, $f(0) = \\sqrt{-6}$, which is undefined in the real numbers.",
           "Choice (2) is correct: $2x - 6 \\ge 0 \\iff x \\ge 3$.",
           "Choice (3) is incorrect: reverses the inequality sign.",
           "Choice (4) is incorrect: forgets to divide $6$ by $2$."
@@ -865,7 +913,7 @@
         source: "June 2024 Regents Archetype • Q20",
         part: "Part I",
         credits: 2,
-        topic: "Arithmetic & Geometric Sequences",
+        topic: "Functions & Sequences",
         standard: "F-BF.A.2",
         prompt: "An arithmetic sequence has a first term of $7$ and a fourth term of $19$. Which formula represents the $n\\text{th}$ term, $a_n$, of this sequence?",
         choices: [
@@ -876,15 +924,13 @@
         ],
         correctIndex: 0,
         solutionSteps: [
-          "Use the arithmetic sequence formula from the Reference Sheet: $a_n = a_1 + (n - 1)d$.",
-          "Substitute $n = 4$, $a_4 = 19$, and $a_1 = 7$: $19 = 7 + (4 - 1)d$.",
-          "Solve for the common difference $d$: $12 = 3d \\implies d = 4$.",
-          "Write the explicit formula: $a_n = 7 + 4(n - 1)$."
+          "Substitute $n = 4, a_4 = 19, a_1 = 7$ into $a_n = a_1 + (n - 1)d$: $19 = 7 + 3d$.",
+          "Solve for $d$: $3d = 12 \\implies d = 4$. Thus, $a_n = 7 + 4(n - 1)$."
         ],
         distractorAnalysis: [
           "Choice (1) is correct: $a_1 = 7$ and common difference $d = 4$.",
-          "Choice (2) is incorrect: uses $d = 3$ (the number of steps between $a_1$ and $a_4$).",
-          "Choice (3) is incorrect: writes a geometric sequence formula instead of arithmetic.",
+          "Choice (2) is incorrect: uses $d = 3$ instead of $d = 4$.",
+          "Choice (3) is incorrect: uses the geometric sequence formula instead of arithmetic.",
           "Choice (4) is incorrect: simplifies to $a_n = 4n + 3$, not $4n + 7$."
         ],
         rubric: "2 credits for selecting choice (1). 0 credits otherwise."
@@ -894,9 +940,9 @@
         source: "June 2022 Regents Archetype • Q22",
         part: "Part I",
         credits: 2,
-        topic: "Statistics & Regression",
+        topic: "Statistics & Data",
         standard: "S-ID.C.8",
-        prompt: "A linear regression analysis comparing hours studied ($x$) and exam score ($y$) produced a correlation coefficient of $r = 0.93$. Which statement best describes this relationship?",
+        prompt: "A linear regression comparing hours studied ($x$) and exam score ($y$) produced a correlation coefficient of $r = 0.93$. Which statement best describes this relationship?",
         choices: [
           "There is a strong positive linear correlation, and studying more causes higher scores.",
           "There is a strong positive linear correlation between hours studied and exam score.",
@@ -905,14 +951,36 @@
         ],
         correctIndex: 1,
         solutionSteps: [
-          "Since $r = 0.93$ is close to $+1$, it indicates a strong positive linear association.",
-          "In statistics, correlation alone does not establish causation unless data comes from a controlled randomized experiment."
+          "Because $r = 0.93$ is close to $+1$, there is a strong positive linear correlation.",
+          "Correlation alone does not establish causation without a controlled randomized experiment."
         ],
         distractorAnalysis: [
-          "Choice (1) is incorrect: correlation does not imply causation (a classic NYS Regents trap).",
-          "Choice (2) is correct: $r = 0.93$ shows a strong positive linear correlation without claiming causation.",
+          "Choice (1) is incorrect: correlation does not imply causation.",
+          "Choice (2) is correct: accurately describes $r = 0.93$ without claiming causation.",
           "Choice (3) is incorrect: $0.93$ is strong, not weak.",
-          "Choice (4) is incorrect: a negative correlation would require $r < 0$."
+          "Choice (4) is incorrect: negative correlation requires $r < 0$."
+        ],
+        rubric: "2 credits for selecting choice (2). 0 credits otherwise."
+      },
+      {
+        id: "REG-2023-08-Q19",
+        source: "August 2023 Regents Archetype • Q19",
+        part: "Part I",
+        credits: 2,
+        topic: "Statistics & Data",
+        standard: "S-ID.B.5",
+        prompt: "A survey of $200$ high school students found that $68$ out of $110$ freshmen prefer online textbooks, while $42$ out of $90$ sophomores prefer online textbooks. To the nearest percent, what percentage of all students surveyed prefer online textbooks?",
+        choices: ["$47\\%$", "$55\\%$", "$62\\%$", "$110\\%$"],
+        correctIndex: 1,
+        solutionSteps: [
+          "Total students who prefer online textbooks $= 68 + 42 = 110$.",
+          "Divide by total students surveyed ($200$): $\\frac{110}{200} = 0.55 = 55\\%$."
+        ],
+        distractorAnalysis: [
+          "Choice (1) is incorrect: $42 \\div 90 \\approx 47\\%$ is the percentage for sophomores only.",
+          "Choice (2) is correct: $(68 + 42) \\div 200 = 110 \\div 200 = 55\\%$.",
+          "Choice (3) is incorrect: $68 \\div 110 \\approx 62\\%$ is the percentage for freshmen only.",
+          "Choice (4) is incorrect: $110$ is the count of students, not the percentage."
         ],
         rubric: "2 credits for selecting choice (2). 0 credits otherwise."
       },
@@ -922,17 +990,17 @@
         source: "June 2024 Regents Archetype • Part II (Q25)",
         part: "Part II",
         credits: 2,
-        topic: "Quadratic Functions & Equations",
+        topic: "Quadratic Equations & Functions",
         standard: "A-REI.B.4b",
         prompt: "Solve the equation $2x^2 - 7x - 15 = 0$ algebraically for all values of $x$. Show your work.",
         answerKey: "x = 5 and x = -1.5 (or -3/2)",
         expectedKeywords: ["5", "-1.5", "-3/2", "(2x+3)", "(x-5)"],
         solutionSteps: [
-          "Factor the quadratic trinomial $2x^2 - 7x - 15 = 0$ by grouping or trial: $(2x + 3)(x - 5) = 0$.",
-          "Set each factor equal to zero using the Zero Product Property: $2x + 3 = 0$ or $x - 5 = 0$.",
-          "Solve each linear equation: $x = -\\frac{3}{2}$ (or $-1.5$) and $x = 5$."
+          "Factor the quadratic trinomial: $(2x + 3)(x - 5) = 0$.",
+          "Apply the Zero Product Property: $2x + 3 = 0$ or $x - 5 = 0$.",
+          "Solve each equation: $x = -\\frac{3}{2}$ (or $-1.5$) and $x = 5$."
         ],
-        rubric: "2 Credits: Correct algebraic work shown (factoring, completing the square, or quadratic formula) leading to both $x = 5$ and $x = -\\frac{3}{2}$.\n1 Credit: Appropriate algebraic method is shown, but one computational or factoring error occurs; OR both correct roots are stated with no algebraic work shown.\n0 Credits: Incorrect response or guess-and-check only."
+        rubric: "2 Credits: Correct algebraic work shown (factoring, completing the square, or quadratic formula) leading to both $x = 5$ and $x = -\\frac{3}{2}$.\n1 Credit: Appropriate algebraic method is shown with one computational/factoring error; OR both correct roots are stated with no work shown.\n0 Credits: Incorrect response or guess-and-check only."
       },
       {
         id: "REG-2023-08-Q27",
@@ -943,30 +1011,29 @@
         standard: "A-REI.D.12",
         prompt: "Determine algebraically whether the point $(2, -3)$ is in the solution set of the system of inequalities below. Justify your answer.\n$$y < 2x - 5$$\n$$3x + 2y \\ge 0$$",
         answerKey: "Yes, (2, -3) is in the solution set because -3 < -1 (True) and 0 >= 0 (True).",
-        expectedKeywords: ["yes", "-3 < -1", "0 >= 0", "true", "both"],
+        expectedKeywords: ["yes", "-3 < -1", "0 >= 0", "true"],
         solutionSteps: [
-          "Substitute $x = 2$ and $y = -3$ into the first inequality: $-3 < 2(2) - 5 \\implies -3 < 4 - 5 \\implies -3 < -1$ (True).",
-          "Substitute $x = 2$ and $y = -3$ into the second inequality: $3(2) + 2(-3) \\ge 0 \\implies 6 - 6 \\ge 0 \\implies 0 \\ge 0$ (True).",
-          "Conclusion: Yes, $(2, -3)$ is in the solution set because it makes both inequalities true."
+          "Substitute $(2, -3)$ into the first inequality: $-3 < 2(2) - 5 \\implies -3 < -1$ (True).",
+          "Substitute $(2, -3)$ into the second inequality: $3(2) + 2(-3) \\ge 0 \\implies 0 \\ge 0$ (True).",
+          "Conclusion: Yes, $(2, -3)$ is in the solution set because it satisfies both inequalities."
         ],
-        rubric: "2 Credits: Substitutes $(2, -3)$ into BOTH inequalities, evaluates both accurately ($-3 < -1$ and $0 \\ge 0$), and states 'Yes' with a valid justification.\n1 Credit: Substitutes into both inequalities with one computational error; OR checks only one inequality accurately; OR states 'Yes' without algebraic justification.\n0 Credits: Irrelevant or incorrect response."
+        rubric: "2 Credits: Substitutes $(2, -3)$ into BOTH inequalities, evaluates both accurately ($-3 < -1$ and $0 \\ge 0$), and states 'Yes' with a valid justification.\n1 Credit: Substitutes into both inequalities with one computational error; OR checks only one inequality accurately.\n0 Credits: Incorrect or unsupported response."
       },
       {
         id: "REG-2024-01-Q29",
         source: "January 2024 Regents Archetype • Part II (Q29)",
         part: "Part II",
         credits: 2,
-        topic: "Statistics & Regression",
+        topic: "Statistics & Data",
         standard: "S-ID.A.2",
         prompt: "The ages of $9$ members of a robotics club are: $14, 15, 15, 16, 16, 17, 17, 18, 25$.\nDetermine the interquartile range (IQR) of this data set, and explain why the median is a better measure of center than the mean for this distribution.",
-        answerKey: "IQR = 2.5 (Q1 = 15, Q3 = 17.5). Median is better because 25 is a high outlier that skews the mean upward.",
+        answerKey: "IQR = 2.5 (Q1 = 15, Q3 = 17.5). Median is better because 25 is an outlier that skews the mean upward.",
         expectedKeywords: ["2.5", "15", "17.5", "outlier", "25", "skew"],
         solutionSteps: [
-          "Find the median (5th value): $16$.",
-          "Find $Q_1$ (median of lower half $14, 15, 15, 16$): $\\frac{15 + 15}{2} = 15$.",
-          "Find $Q_3$ (median of upper half $17, 17, 18, 25$): $\\frac{17 + 18}{2} = 17.5$.",
+          "Find $Q_1$ (median of $14, 15, 15, 16$): $\\frac{15 + 15}{2} = 15$.",
+          "Find $Q_3$ (median of $17, 17, 18, 25$): $\\frac{17 + 18}{2} = 17.5$.",
           "Compute $\\text{IQR} = Q_3 - Q_1 = 17.5 - 15 = 2.5$.",
-          "Explanation: The value $25$ is an outlier that skews the data right, pulling the mean upward, whereas the median ($16$) is resistant to outliers."
+          "Explanation: The age $25$ is a high outlier that skews the distribution right and pulls the mean upward, whereas the median ($16$) is resistant to outliers."
         ],
         rubric: "2 Credits: Correctly determines $\\text{IQR} = 2.5$ AND provides a valid statistical explanation referencing the outlier $25$ or right-skewness.\n1 Credit: Determines $\\text{IQR} = 2.5$ with no/incorrect explanation, OR gives a valid explanation with an incorrect IQR.\n0 Credits: Neither part is correct."
       },
@@ -975,15 +1042,15 @@
         source: "June 2023 Regents Archetype • Part II (Q31)",
         part: "Part II",
         credits: 2,
-        topic: "Arithmetic & Geometric Sequences",
+        topic: "Functions & Sequences",
         standard: "F-IF.A.3",
         prompt: "A recursive sequence is defined by $a_1 = 4$ and $a_n = 3a_{n-1} - 2$ for $n \\ge 2$. Find the values of $a_2$, $a_3$, and $a_4$.",
         answerKey: "a_2 = 10, a_3 = 28, a_4 = 82",
         expectedKeywords: ["10", "28", "82"],
         solutionSteps: [
-          "$a_2 = 3a_1 - 2 = 3(4) - 2 = 12 - 2 = 10$.",
-          "$a_3 = 3a_2 - 2 = 3(10) - 2 = 30 - 2 = 28$.",
-          "$a_4 = 3a_3 - 2 = 3(28) - 2 = 84 - 2 = 82$."
+          "$a_2 = 3(4) - 2 = 10$.",
+          "$a_3 = 3(10) - 2 = 28$.",
+          "$a_4 = 3(28) - 2 = 82$."
         ],
         rubric: "2 Credits: Correctly computes $a_2 = 10$, $a_3 = 28$, and $a_4 = 82$ with supporting work.\n1 Credit: One computational error is made, but the recursive rule is applied consistently to subsequent terms.\n0 Credits: Incorrect formula application."
       },
@@ -992,19 +1059,18 @@
         source: "June 2024 Regents Archetype • Part III (Q33)",
         part: "Part III",
         credits: 4,
-        topic: "Quadratic Functions & Equations",
+        topic: "Quadratic Equations & Functions",
         standard: "F-IF.B.4",
         prompt: "A model rocket is launched from a platform above the ground. Its height $h(t)$, in feet, after $t$ seconds is modeled by:\n$$h(t) = -16t^2 + 64t + 80$$\n(a) Determine the maximum height, in feet, reached by the rocket.\n(b) Determine algebraically the number of seconds it takes for the rocket to hit the ground ($h(t) = 0$).",
         answerKey: "(a) Maximum height = 144 feet (at t = 2 seconds). (b) t = 5 seconds.",
-        expectedKeywords: ["144", "2", "5", "-16", "(t - 5)", "(t + 1)"],
+        expectedKeywords: ["144", "2", "5", "(t - 5)", "(t + 1)"],
         solutionSteps: [
-          "Part (a): Find the time at the vertex using $t = -\\frac{b}{2a} = -\\frac{64}{2(-16)} = \\frac{-64}{-32} = 2$ seconds.",
-          "Evaluate $h(2) = -16(2)^2 + 64(2) + 80 = -64 + 128 + 80 = 144$ feet.",
-          "Part (b): Set $h(t) = 0$: $-16t^2 + 64t + 80 = 0$.",
-          "Divide all terms by $-16$: $t^2 - 4t - 5 = 0$.",
-          "Factor: $(t - 5)(t + 1) = 0 \\implies t = 5$ or $t = -1$. Reject $t = -1$ since time cannot be negative. The rocket hits the ground at $t = 5$ seconds."
+          "Part (a): Axis of symmetry $t = -\\frac{64}{2(-16)} = 2$ seconds.",
+          "Maximum height $h(2) = -16(2)^2 + 64(2) + 80 = -64 + 128 + 80 = 144$ feet.",
+          "Part (b): Set $-16t^2 + 64t + 80 = 0$ and divide by $-16$: $t^2 - 4t - 5 = 0$.",
+          "Factor: $(t - 5)(t + 1) = 0 \\implies t = 5$ or $t = -1$. Reject $t = -1$ (time cannot be negative). Answer: $5$ seconds."
         ],
-        rubric: "4 Credits: Correctly finds maximum height of $144$ feet with work AND solves algebraically to find $t = 5$ seconds (rejecting $t = -1$).\n3 Credits: Appropriate algebraic work for both parts with one computational error; OR fails to reject $t = -1$.\n2 Credits: Completes either Part (a) or Part (b) completely and accurately.\n1 Credit: Finds $t = 2$ seconds for the vertex or sets up $-16t^2 + 64t + 80 = 0$ correctly.\n0 Credits: Incorrect response."
+        rubric: "4 Credits: Correctly finds maximum height of $144$ feet with work AND solves algebraically to find $t = 5$ seconds (rejecting $t = -1$).\n3 Credits: Appropriate algebraic work for both parts with one computational error; OR fails to reject $t = -1$.\n2 Credits: Completes either Part (a) or Part (b) completely and accurately.\n1 Credit: Finds $t = 2$ seconds or sets up $-16t^2 + 64t + 80 = 0$.\n0 Credits: Incorrect response."
       },
       {
         id: "REG-2023-06-Q35",
@@ -1015,72 +1081,291 @@
         standard: "A-CED.A.3",
         prompt: "Maya is buying notebooks and pens for school. Each notebook costs $\\$3.50$ and each pen costs $\\$1.25$. Maya wants to buy at least $10$ items in total, and she can spend at most $\\$25.00$.\n(a) Write a system of two inequalities that models this situation, where $n$ represents the number of notebooks and $p$ represents the number of pens.\n(b) If Maya buys $5$ notebooks, determine the maximum whole number of pens she can buy while satisfying both conditions. Justify your answer.",
         answerKey: "(a) n + p >= 10 and 3.50n + 1.25p <= 25.00. (b) Maximum of 6 pens.",
-        expectedKeywords: ["n + p >= 10", "3.50n + 1.25p <= 25", "6", "7.50", "5"],
+        expectedKeywords: ["n + p >= 10", "3.50n + 1.25p <= 25", "6", "7.50"],
         solutionSteps: [
-          "Part (a): Total items inequality: $n + p \\ge 10$. Total cost inequality: $3.50n + 1.25p \\le 25.00$.",
-          "Part (b): Substitute $n = 5$ into the cost inequality: $3.50(5) + 1.25p \\le 25.00 \\implies 17.50 + 1.25p \\le 25.00$.",
+          "Part (a): Total items: $n + p \\ge 10$. Total cost: $3.50n + 1.25p \\le 25.00$.",
+          "Part (b): Substitute $n = 5$: $3.50(5) + 1.25p \\le 25.00 \\implies 17.50 + 1.25p \\le 25.00$.",
           "Subtract $17.50$: $1.25p \\le 7.50 \\implies p \\le 6$.",
-          "Verify total items condition with $n = 5, p = 6$: $5 + 6 = 11 \\ge 10$ (True). Thus, the maximum number of pens is $6$."
+          "Check total items: $5 + 6 = 11 \\ge 10$ (True). Maximum number of pens is $6$."
         ],
-        rubric: "4 Credits: Writes both inequalities accurately in Part (a) AND algebraically determines $6$ pens in Part (b) with justification.\n3 Credits: Writes both inequalities accurately, but makes one computational error in Part (b); OR reverses one inequality sign in Part (a) and solves consistently.\n2 Credits: Writes both inequalities accurately in Part (a) with no/incorrect work in Part (b).\n1 Credit: Writes one inequality accurately.\n0 Credits: Incorrect response."
+        rubric: "4 Credits: Writes both inequalities accurately in Part (a) AND algebraically determines $6$ pens in Part (b) with justification.\n3 Credits: Writes both inequalities accurately, but makes one computational error in Part (b); OR reverses one inequality sign and solves consistently.\n2 Credits: Writes both inequalities accurately in Part (a) with no/incorrect work in Part (b).\n1 Credit: Writes one inequality accurately.\n0 Credits: Incorrect response."
       }
     ];
 
     // -------------------------------------------------------------------------
-    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // 2. BUILT-IN ALGORITHMIC / PROCEDURAL REGENTS PROBLEM GENERATOR
+    //    Generates unlimited randomized Regents items locally (Zero API needed)
     // -------------------------------------------------------------------------
-    let questionBank = [...BUILTIN_QUESTIONS];
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateProceduralQuestion(requestedTopic, requestedPart) {
+      const topics = [
+        "Linear Equations & Inequalities",
+        "Systems of Equations & Inequalities",
+        "Functions & Sequences",
+        "Quadratic Equations & Functions",
+        "Exponential Functions",
+        "Polynomials & Factoring",
+        "Statistics & Data"
+      ];
+      const topic = requestedTopic === "ALL"
+        ? topics[randInt(0, topics.length - 1)]
+        : requestedTopic;
+
+      const part = requestedPart === "ALL"
+        ? (Math.random() < 0.72 ? "Part I" : (Math.random() < 0.65 ? "Part II" : "Part III"))
+        : requestedPart;
+
+      const id = "PROC-" + Date.now() + "-" + randInt(100, 999);
+
+      // Part II / III Procedural Templates
+      if (part === "Part II" || part === "Part III") {
+        if (part === "Part III") {
+          // Projectile quadratic Part III
+          const v0 = [48, 64, 80, 96][randInt(0, 3)];
+          const tVertex = v0 / 32;
+          const h0 = 16 * randInt(2, 6);
+          const maxH = -16 * tVertex * tVertex + v0 * tVertex + h0;
+          // Choose clean positive root tGround
+          const t1 = randInt(4, 7);
+          const t2 = randInt(1, 3);
+          const b = 16 * (t1 - t2);
+          const c = 16 * t1 * t2;
+          const tv = (t1 - t2) / 2;
+          const mh = -16 * tv * tv + b * tv + c;
+
+          return {
+            id,
+            source: "Generated NYS Regents Practice • Part III",
+            part: "Part III",
+            credits: 4,
+            topic: "Quadratic Equations & Functions",
+            standard: "F-IF.B.4",
+            prompt: `A ball is launched upward from a platform. Its height $h(t)$, in feet, after $t$ seconds is modeled by:\n$$h(t) = -16t^2 + ${b}t + ${c}$$\n(a) Determine the maximum height, in feet, reached by the ball.\n(b) Determine algebraically the number of seconds it takes for the ball to hit the ground ($h(t) = 0$).`,
+            answerKey: `(a) Maximum height = ${mh} feet (at t = ${tv} seconds). (b) t = ${t1} seconds.`,
+            expectedKeywords: [String(mh), String(t1), `(t - ${t1})`, `(t + ${t2})`],
+            solutionSteps: [
+              `Part (a): Find the time at the vertex using $t = -\\frac{b}{2a} = -\\frac{${b}}{2(-16)} = ${tv}$ seconds.`,
+              `Substitute $t = ${tv}$ into $h(t)$: $h(${tv}) = -16(${tv})^2 + ${b}(${tv}) + ${c} = ${mh}$ feet.`,
+              `Part (b): Set $h(t) = 0$: $-16t^2 + ${b}t + ${c} = 0$. Divide by $-16$: $t^2 - ${t1 - t2}t - ${t1 * t2} = 0$.`,
+              `Factor: $(t - ${t1})(t + ${t2}) = 0 \\implies t = ${t1}$ or $t = -${t2}$. Reject negative time; the ball hits the ground at $t = ${t1}$ seconds.`
+            ],
+            rubric: `4 Credits: Correctly finds maximum height of ${mh} feet with work AND solves algebraically to find $t = ${t1}$ seconds.\n3 Credits: Appropriate algebraic work for both parts with one computational error.\n2 Credits: Completes either Part (a) or Part (b) completely.\n1 Credit: Sets up the vertex formula or quadratic equation accurately.\n0 Credits: Incorrect response.`
+          };
+        }
+
+        // Part II Procedural: Solve factorable quadratic ax^2 + bx + c = 0
+        const r1 = randInt(2, 7);
+        const r2 = -randInt(1, 6);
+        const b = -(r1 + r2);
+        const c = r1 * r2;
+        const bSign = b >= 0 ? `+ ${b}x` : `- ${Math.abs(b)}x`;
+        const cSign = c >= 0 ? `+ ${c}` : `- ${Math.abs(c)}`;
+
+        return {
+          id,
+          source: "Generated NYS Regents Practice • Part II",
+          part: "Part II",
+          credits: 2,
+          topic: "Quadratic Equations & Functions",
+          standard: "A-REI.B.4b",
+          prompt: `Solve the equation $x^2 ${bSign} ${cSign} = 0$ algebraically for all values of $x$. Show your work.`,
+          answerKey: `x = ${r1} and x = ${r2}`,
+          expectedKeywords: [String(r1), String(r2), `(x - ${r1})`, `(x + ${Math.abs(r2)})`],
+          solutionSteps: [
+            `Factor the quadratic trinomial: $(x - ${r1})(x + ${Math.abs(r2)}) = 0$.`,
+            `Apply the Zero Product Property: $x - ${r1} = 0$ or $x + ${Math.abs(r2)} = 0$.`,
+            `Solve for $x$: $x = ${r1}$ and $x = ${r2}$.`
+          ],
+          rubric: `2 Credits: Correct algebraic work shown leading to both $x = ${r1}$ and $x = ${r2}$.\n1 Credit: Appropriate algebraic method shown with one computational error; OR both roots stated with no work.\n0 Credits: Incorrect response.`
+        };
+      }
+
+      // Part I Procedural Templates by Topic
+      if (topic === "Linear Equations & Inequalities") {
+        const a = randInt(2, 6);
+        const h = randInt(3, 9);
+        const xAns = h + randInt(2, 8);
+        const rhs = a * (xAns - h);
+        const d1 = xAns - h;
+        const d2 = Math.round((rhs + h) / a);
+        const d3 = xAns + 2;
+
+        return {
+          id,
+          source: "Generated NYS Regents Practice • Part I",
+          part: "Part I",
+          credits: 2,
+          topic,
+          standard: "A-REI.B.3",
+          prompt: `What is the value of $x$ in the equation $${a}(x - ${h}) = ${rhs}$?`,
+          choices: [`$${d1}$`, `$${xAns}$`, `$${d2}$`, `$${d3}$`],
+          correctIndex: 1,
+          solutionSteps: [
+            `Divide both sides by $${a}$: $x - ${h} = \\frac{${rhs}}{${a}} = ${xAns - h}$.`,
+            `Add $${h}$ to both sides: $x = ${xAns - h} + ${h} = ${xAns}$.`
+          ],
+          distractorAnalysis: [
+            `Choice (1) is incorrect: $${d1}$ is the value of $(x - ${h})$ before adding $${h}$.`,
+            `Choice (2) is correct: $${a}(${xAns} - ${h}) = ${a}(${xAns - h}) = ${rhs}$.`,
+            `Choice (3) is incorrect: results from failing to distribute $${a}$ to $-${h}$.`,
+            `Choice (4) is incorrect: arithmetic error when isolating $x$.`
+          ],
+          rubric: "2 credits for selecting choice (2). 0 credits otherwise."
+        };
+      }
+
+      if (topic === "Polynomials & Factoring") {
+        const gcf = randInt(2, 5);
+        const k = randInt(2, 7);
+        const constTerm = gcf * k * k;
+        return {
+          id,
+          source: "Generated NYS Regents Practice • Part I",
+          part: "Part I",
+          credits: 2,
+          topic,
+          standard: "A-SSE.A.2",
+          prompt: `Which expression is completely equivalent to $${gcf}x^2 - ${constTerm}$?`,
+          choices: [
+            `$${gcf}(x - ${k})^2$`,
+            `$${gcf}(x + ${k})(x - ${k})$`,
+            `$${gcf}(x + ${k * k})(x - ${k * k})$`,
+            `$(${gcf}x + ${k})(x - ${k})$`
+          ],
+          correctIndex: 1,
+          solutionSteps: [
+            `Factor out the greatest common factor $${gcf}$: $${gcf}(x^2 - ${k * k})$.`,
+            `Factor the difference of squares $x^2 - ${k * k}$: $${gcf}(x + ${k})(x - ${k})$.`
+          ],
+          distractorAnalysis: [
+            `Choice (1) is incorrect: $${gcf}(x - ${k})^2 = ${gcf}x^2 - ${2 * gcf * k}x + ${constTerm}$.`,
+            `Choice (2) is correct: $${gcf}(x + ${k})(x - ${k}) = ${gcf}(x^2 - ${k * k}) = ${gcf}x^2 - ${constTerm}$.`,
+            `Choice (3) is incorrect: forgets to take the square root of $${k * k}$.`,
+            `Choice (4) is incorrect: expands to $${gcf}x^2 - ${k * (gcf - 1)}x - ${k * k}$.`
+          ],
+          rubric: "2 credits for selecting choice (2). 0 credits otherwise."
+        };
+      }
+
+      if (topic === "Exponential Functions") {
+        const initial = randInt(12, 35) * 1000;
+        const ratePct = randInt(6, 22);
+        const factor = (1 - ratePct / 100).toFixed(2);
+        return {
+          id,
+          source: "Generated NYS Regents Practice • Part I",
+          part: "Part I",
+          credits: 2,
+          topic,
+          standard: "F-LE.B.5",
+          prompt: `The value of a boat, $B(t)$, after $t$ years is modeled by $B(t) = ${initial.toLocaleString()}(${factor})^t$. Which statement is a correct interpretation of this model?`,
+          choices: [
+            `The boat's value increases by $${Math.round(Number(factor) * 100)}\\%$ each year.`,
+            `The boat's value decreases by $${Math.round(Number(factor) * 100)}\\%$ each year.`,
+            `The boat's value decreases by $${ratePct}\\%$ each year.`,
+            `The boat's value increases by $${ratePct}\\%$ each year.`
+          ],
+          correctIndex: 2,
+          solutionSteps: [
+            `Compare $B(t) = ${initial.toLocaleString()}(${factor})^t$ to $B(t) = a(1 - r)^t$.`,
+            `Since $1 - r = ${factor}$, the annual decay rate is $r = 1 - ${factor} = ${(ratePct / 100).toFixed(2)} = ${ratePct}\\%$.`
+          ],
+          distractorAnalysis: [
+            `Choice (1) is incorrect: base $${factor} < 1$ indicates exponential decay, not growth.`,
+            `Choice (2) is incorrect: $${Math.round(Number(factor) * 100)}\\%$ is the percentage retained, not lost.`,
+            `Choice (3) is correct: $1 - ${factor} = ${(ratePct / 100).toFixed(2)}$, a $${ratePct}\\%$ decrease per year.`,
+            `Choice (4) is incorrect: the value is decreasing, not increasing.`
+          ],
+          rubric: "2 credits for selecting choice (3). 0 credits otherwise."
+        };
+      }
+
+      // Default procedural Part I: Average rate of change of quadratic
+      const bCoef = randInt(1, 5);
+      const cCoef = randInt(-4, 4);
+      const x1 = -1;
+      const x2 = 3;
+      const y1 = x1 * x1 + bCoef * x1 + cCoef;
+      const y2 = x2 * x2 + bCoef * x2 + cCoef;
+      const aroc = (y2 - y1) / (x2 - x1);
+      const cSign = cCoef >= 0 ? `+ ${cCoef}` : `- ${Math.abs(cCoef)}`;
+
+      return {
+        id,
+        source: "Generated NYS Regents Practice • Part I",
+        part: "Part I",
+        credits: 2,
+        topic: "Functions & Sequences",
+        standard: "F-IF.B.6",
+        prompt: `Given $f(x) = x^2 + ${bCoef}x ${cSign}$, what is the average rate of change of $f(x)$ over the interval $-1 \\le x \\le 3$?`,
+        choices: [`$${aroc}$`, `$${y2 - y1}$`, `$${aroc * 2}$`, `$${y1}$`],
+        correctIndex: 0,
+        solutionSteps: [
+          `Compute $f(-1) = (-1)^2 + ${bCoef}(-1) ${cSign} = ${y1}$ and $f(3) = 3^2 + ${bCoef}(3) ${cSign} = ${y2}$.`,
+          `Average rate of change $= \\frac{f(3) - f(-1)}{3 - (-1)} = \\frac{${y2} - (${y1})}{4} = \\frac{${y2 - y1}}{4} = ${aroc}$.`
+        ],
+        distractorAnalysis: [
+          `Choice (1) is correct: $\\frac{${y2} - (${y1})}{4} = ${aroc}$.`,
+          `Choice (2) is incorrect: $${y2 - y1}$ is the total change without dividing by $3 - (-1) = 4$.`,
+          `Choice (3) is incorrect: divides by $2$ instead of $4$.`,
+          `Choice (4) is incorrect: $${y1}$ is just the value of $f(-1)$.`
+        ],
+        rubric: "2 credits for selecting choice (1). 0 credits otherwise."
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. STATE & STORAGE MANAGEMENT
+    // -------------------------------------------------------------------------
+    let questionBank = [...ARCHIVE_QUESTIONS];
     let filteredQuestions = [...questionBank];
     let currentPracticeIdx = 0;
-
-    // Track user answers in practice mode: { [questionId]: { selectedIdx, textResponse, graded, creditsEarned, feedback, tutorHistory: [] } }
     let practiceState = {};
 
-    // Track cumulative mastery stats by topic
     const ALL_TOPICS = [
       "Linear Equations & Inequalities",
       "Systems of Equations & Inequalities",
+      "Functions & Sequences",
+      "Quadratic Equations & Functions",
+      "Exponential Functions",
       "Polynomials & Factoring",
-      "Quadratic Functions & Equations",
-      "Exponential Growth & Decay",
-      "Functions, Domain & Rate of Change",
-      "Arithmetic & Geometric Sequences",
-      "Statistics & Regression"
+      "Statistics & Data"
     ];
 
-    let masteryStats = JSON.parse(localStorage.getItem("nys_alg1_mastery_v1") || "null") || (() => {
+    let masteryStats = JSON.parse(localStorage.getItem("nys_alg1_student_mastery_v1") || "null") || (() => {
       const init = {};
       ALL_TOPICS.forEach(t => init[t] = { attempted: 0, creditsEarned: 0, creditsPossible: 0 });
       return init;
     })();
 
-    // Timed Simulator State
     let simState = {
       active: false,
       questions: [],
       currentIdx: 0,
-      answers: {}, // { [qId]: { selectedIdx, textResponse } }
+      answers: {},
+      flagged: {},
       secondsRemaining: 45 * 60,
       timerInterval: null
     };
 
     // -------------------------------------------------------------------------
-    // 3. MATH RENDERING (KaTeX AUTO-RENDER WITH SAFE FALLBACK)
+    // 4. KATEX RENDERING & UI HELPERS
     // -------------------------------------------------------------------------
     function renderMathInElementSafe(el) {
-      if (!el) return;
-      if (typeof renderMathInElement === "function") {
-        try {
-          renderMathInElement(el, {
-            delimiters: [
-              { left: "$$", right: "$$", display: true },
-              { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-          });
-        } catch (err) {
-          console.warn("KaTeX render warning:", err);
-        }
+      if (!el || typeof renderMathInElement !== "function") return;
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {
+        console.warn("KaTeX render warning:", e);
       }
     }
 
@@ -1090,41 +1375,31 @@
       document.getElementById("toastIcon").textContent = icon;
       banner.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        banner.classList.add("hidden");
-      }, 4200);
+      window._toastTimer = setTimeout(() => banner.classList.add("hidden"), 4000);
     }
 
-    // -------------------------------------------------------------------------
-    // 4. NAVIGATION TABS & MODALS
-    // -------------------------------------------------------------------------
     function switchTab(tabName) {
       ["practice", "simulator", "analytics"].forEach(name => {
         const view = document.getElementById(`view-${name}`);
         const btn = document.getElementById(`tab-${name}`);
         if (name === tabName) {
           view.classList.remove("hidden");
-          btn.classList.add("border-amber-400", "text-amber-300", "bg-white/10", "font-semibold");
-          btn.classList.remove("border-transparent", "text-slate-300", "font-medium");
+          btn.classList.add("border-amber-400", "text-amber-200", "bg-white/10", "font-semibold");
+          btn.classList.remove("border-transparent", "text-slate-200", "font-medium");
         } else {
           view.classList.add("hidden");
-          btn.classList.remove("border-amber-400", "text-amber-300", "bg-white/10", "font-semibold");
-          btn.classList.add("border-transparent", "text-slate-300", "font-medium");
+          btn.classList.remove("border-amber-400", "text-amber-200", "bg-white/10", "font-semibold");
+          btn.classList.add("border-transparent", "text-slate-200", "font-medium");
         }
       });
-
-      if (tabName === "analytics") {
-        renderAnalyticsDashboard();
-      }
+      if (tabName === "analytics") renderAnalyticsDashboard();
     }
 
     function openModal(modalId) {
       const m = document.getElementById(modalId);
       m.classList.remove("hidden");
       renderMathInElementSafe(m);
-      if (modalId === "grapherModal") {
-        setTimeout(drawGrapher, 50);
-      }
+      if (modalId === "grapherModal") setTimeout(drawGrapher, 50);
     }
 
     function closeModal(modalId) {
@@ -1132,7 +1407,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. PRACTICE MODE FILTERING & RENDERING
+    // 5. PRACTICE MODE & QUESTION RENDERER
     // -------------------------------------------------------------------------
     function applyPracticeFilters() {
       const topicVal = document.getElementById("filterTopic").value;
@@ -1145,12 +1420,24 @@
       });
 
       if (filteredQuestions.length === 0) {
-        filteredQuestions = [...questionBank];
-        showToast("No built-in questions matched that exact combination—showing all items.", "⚠");
+        const fresh = generateProceduralQuestion(topicVal, partVal);
+        questionBank.unshift(fresh);
+        filteredQuestions = [fresh];
       }
 
       currentPracticeIdx = 0;
       renderPracticeQuestion();
+    }
+
+    function generateFreshRegentsQuestion() {
+      const topicVal = document.getElementById("filterTopic").value;
+      const partVal = document.getElementById("filterPart").value;
+      const newQ = generateProceduralQuestion(topicVal, partVal);
+      questionBank.unshift(newQ);
+      filteredQuestions = [newQ, ...filteredQuestions];
+      currentPracticeIdx = 0;
+      renderPracticeQuestion();
+      showToast(`Created a new ${newQ.part} problem (${newQ.topic}).`, "✨");
     }
 
     function prevPracticeQuestion() {
@@ -1183,8 +1470,8 @@
       document.getElementById("practiceSourceBadge").textContent = q.source;
 
       const isPart1 = q.part === "Part I";
-
       let interactionHTML = "";
+
       if (isPart1) {
         interactionHTML = `
           <div class="space-y-2.5 mt-5">
@@ -1193,7 +1480,7 @@
               const isGraded = Boolean(state.graded);
               const isCorrect = idx === q.correctIndex;
 
-              let cardStyle = "border-slate-300 bg-white hover:border-regents-navy hover:bg-slate-50";
+              let cardStyle = "border-slate-300 bg-white hover:border-regents-navy hover:bg-slate-50 cursor-pointer";
               let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
 
               if (isGraded) {
@@ -1204,10 +1491,10 @@
                   cardStyle = "border-rose-600 bg-rose-50/80 ring-1 ring-rose-600";
                   badgeStyle = "bg-rose-600 text-white border-rose-600";
                 } else {
-                  cardStyle = "border-slate-200 bg-slate-50/50 opacity-75";
+                  cardStyle = "border-slate-200 bg-slate-50/60 opacity-75";
                 }
               } else if (isSelected) {
-                cardStyle = "border-regents-navy bg-blue-50/60 ring-1 ring-regents-navy";
+                cardStyle = "border-regents-navy bg-blue-50/60 ring-1 ring-regents-navy cursor-pointer";
                 badgeStyle = "bg-regents-navy text-white border-regents-navy";
               }
 
@@ -1227,49 +1514,46 @@
 
           <div class="mt-5 flex flex-wrap items-center gap-3">
             ${!state.graded ? `
-              <button onclick="gradePart1Practice('${q.id}')" class="px-5 py-2.5 rounded-xl bg-regents-navy hover:bg-regents-navyLight text-white font-bold text-sm shadow-sm transition">
-                Submit Answer (2 Credits)
+              <button onclick="gradePart1Practice('${q.id}')" class="px-5 py-2.5 rounded-xl bg-regents-navy hover:bg-regents-navyLight text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                Check Answer (2 Credits)
               </button>
             ` : `
-              <button onclick="resetQuestionAttempt('${q.id}')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+              <button onclick="resetQuestionAttempt('${q.id}')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
                 Try Again
               </button>
             `}
           </div>
         `;
       } else {
-        // Part II or Part III Constructed Response
         const savedText = state.textResponse || "";
         interactionHTML = `
           <div class="mt-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-600">
-                Student Work & Final Answer (${q.credits} Credits)
+                Show Your Algebraic Work & Final Answer (${q.credits} Credits)
               </label>
-              <!-- Math Quick-Insert Toolbar -->
               <div class="flex flex-wrap items-center gap-1">
-                ${["x²", "√()", "≤", "≥", "≠", "±", "π", "frac(a/b)"].map(sym => {
-                  const insertVal = sym === "frac(a/b)" ? "( / )" : sym;
-                  return `<button type="button" onclick="insertMathSymbol('crInput-${q.id}', '${insertVal}')"
-                    class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 font-mono text-xs font-semibold text-slate-700">
+                ${["x²", "√()", "≤", "≥", "≠", "±", "π"].map(sym => `
+                  <button type="button" onclick="insertMathSymbol('crInput-${q.id}', '${sym}')"
+                    class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 font-mono text-xs font-semibold text-slate-700 cursor-pointer">
                     ${sym}
-                  </button>`;
-                }).join("")}
+                  </button>
+                `).join("")}
               </div>
             </div>
 
             <textarea id="crInput-${q.id}" rows="5" ${state.graded ? "readonly" : ""}
-              placeholder="Show all algebraic steps clearly and state your final answer..."
+              placeholder="Write each algebraic step clearly and state your final answer..."
               class="w-full rounded-xl border border-slate-300 p-3.5 font-mono text-sm text-slate-900 focus:border-regents-navy focus:outline-none bg-white">${savedText}</textarea>
 
             <div class="flex flex-wrap items-center gap-3">
               ${!state.graded ? `
-                <button id="btnGradeCR-${q.id}" onclick="gradeConstructedResponse('${q.id}')"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-regents-navy hover:bg-regents-navyLight text-white font-bold text-sm shadow-sm transition">
-                  <span>Score with Regents Rubric (${q.credits} Credits)</span>
+                <button onclick="gradeConstructedResponse('${q.id}')"
+                  class="px-5 py-2.5 rounded-xl bg-regents-navy hover:bg-regents-navyLight text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                  Score My Work (${q.credits} Credits)
                 </button>
               ` : `
-                <button onclick="resetQuestionAttempt('${q.id}')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                <button onclick="resetQuestionAttempt('${q.id}')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer">
                   Revise & Re-score
                 </button>
               `}
@@ -1278,7 +1562,6 @@
         `;
       }
 
-      // Explanation & AI Tutor Panel (shown after grading)
       let explanationHTML = "";
       if (state.graded) {
         const earned = state.creditsEarned ?? 0;
@@ -1290,72 +1573,42 @@
 
         explanationHTML = `
           <div class="mt-6 pt-6 border-t-2 border-slate-200 space-y-5">
-            <!-- Score Banner -->
             <div class="p-4 rounded-xl border ${badgeColor} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <div class="text-xs font-bold uppercase tracking-wider">Official NYS Regents Scoring Result</div>
-                <div class="text-base font-bold mt-0.5">${state.feedbackTitle || (earned === q.credits ? "Full Credit Earned!" : "Rubric Evaluation Complete")}</div>
+                <div class="text-xs font-bold uppercase tracking-wider">NYS Regents Scoring Result</div>
+                <div class="text-base font-bold mt-0.5">${state.feedbackTitle}</div>
               </div>
-              <div class="px-3.5 py-1.5 rounded-lg bg-white/80 font-mono text-base font-extrabold border border-current/20 shrink-0">
+              <div class="px-3.5 py-1.5 rounded-lg bg-white/85 font-mono text-base font-extrabold border border-current/20 shrink-0">
                 ${earned} / ${q.credits} Credits
               </div>
             </div>
 
             ${state.rubricFeedback ? `
-              <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm text-slate-800">
-                <div class="font-bold text-amber-900 text-xs uppercase tracking-wider mb-1">Examiner Rubric Feedback</div>
-                <p class="leading-relaxed whitespace-pre-line">${state.rubricFeedback}</p>
+              <div class="p-4 rounded-xl bg-amber-50/75 border border-amber-200 text-sm text-slate-800">
+                <div class="font-bold text-amber-900 text-xs uppercase tracking-wider mb-1">Rubric Evaluation</div>
+                <p class="leading-relaxed">${state.rubricFeedback}</p>
               </div>
             ` : ""}
 
-            <!-- Step-by-Step Solution -->
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <div class="font-bold text-regents-navy text-xs uppercase tracking-wider">Step-by-Step Regents Solution</div>
+              <div class="font-bold text-regents-navy text-xs uppercase tracking-wider">Step-by-Step Model Solution</div>
               <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-800 leading-relaxed">
                 ${q.solutionSteps.map(step => `<li>${step}</li>`).join("")}
               </ol>
               ${q.answerKey ? `<div class="pt-2 border-t border-slate-200 text-sm font-bold text-emerald-800">Final Answer: ${q.answerKey}</div>` : ""}
             </div>
 
-            <!-- Distractor Breakdown for Part I -->
             ${isPart1 && q.distractorAnalysis ? `
               <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-                <div class="font-bold text-slate-700 text-xs uppercase tracking-wider">Choice-by-Choice Distractor Breakdown</div>
+                <div class="font-bold text-slate-700 text-xs uppercase tracking-wider">Choice-by-Choice Explanation</div>
                 <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
                   ${q.distractorAnalysis.map(item => `<li class="leading-relaxed">• ${item}</li>`).join("")}
                 </ul>
               </div>
             ` : ""}
 
-            <!-- Official Rubric Guidelines -->
             <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 whitespace-pre-line">
-              <span class="font-bold text-regents-navy">NYS Scoring Guide:</span>\n${q.rubric}
-            </div>
-
-            <!-- Interactive Ask Regents Tutor -->
-            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-regents-navy">Ask NYS Regents Math Tutor</span>
-                <span class="text-[11px] text-slate-500">Ask about any step or alternate method</span>
-              </div>
-
-              <div id="tutorMessages-${q.id}" class="space-y-2 max-h-56 overflow-y-auto">
-                ${(state.tutorHistory || []).map(msg => `
-                  <div class="p-2.5 rounded-lg text-xs sm:text-sm ${msg.role === 'user' ? 'bg-regents-navy text-white ml-8' : 'bg-white border border-blue-200 text-slate-800 mr-8'}">
-                    <span class="font-bold block text-[10px] uppercase opacity-75 mb-0.5">${msg.role === 'user' ? 'You' : 'Regents Tutor'}</span>
-                    <div class="leading-relaxed">${msg.text}</div>
-                  </div>
-                `).join("")}
-              </div>
-
-              <div class="flex gap-2">
-                <input id="tutorInput-${q.id}" type="text" placeholder="e.g., Why did we divide by -16? or Can I solve this by graphing?"
-                  onkeydown="if(event.key==='Enter') askRegentsTutor('${q.id}')"
-                  class="flex-grow rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm focus:border-regents-navy focus:outline-none" />
-                <button onclick="askRegentsTutor('${q.id}')" class="px-4 py-2 rounded-lg bg-regents-navy hover:bg-regents-navyLight text-white text-xs font-bold shrink-0 transition">
-                  Ask Tutor
-                </button>
-              </div>
+              <span class="font-bold text-regents-navy">Official NYS Scoring Rubric:</span>\n${q.rubric}
             </div>
           </div>
         `;
@@ -1363,7 +1616,6 @@
 
       container.innerHTML = `
         <article class="regents-card rounded-2xl p-6 sm:p-8">
-          <!-- Question Header Metadata -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-1 rounded-md bg-regents-navy text-white text-xs font-bold tracking-wide">${q.part}</span>
@@ -1373,7 +1625,6 @@
             <span class="font-mono text-xs text-slate-500">Standard: ${q.standard}</span>
           </div>
 
-          <!-- Regents Prompt Stem -->
           <div class="regents-serif text-lg sm:text-[19px] text-slate-900 leading-relaxed whitespace-pre-line">
             ${q.prompt}
           </div>
@@ -1391,8 +1642,7 @@
       if (!el || el.readOnly) return;
       const start = el.selectionStart;
       const end = el.selectionEnd;
-      const val = el.value;
-      el.value = val.substring(0, start) + symbol + val.substring(end);
+      el.value = el.value.substring(0, start) + symbol + el.value.substring(end);
       el.focus();
       el.selectionStart = el.selectionEnd = start + symbol.length;
     }
@@ -1416,14 +1666,14 @@
       masteryStats[topic].attempted += 1;
       masteryStats[topic].creditsEarned += creditsEarned;
       masteryStats[topic].creditsPossible += creditsPossible;
-      localStorage.setItem("nys_alg1_mastery_v1", JSON.stringify(masteryStats));
+      localStorage.setItem("nys_alg1_student_mastery_v1", JSON.stringify(masteryStats));
     }
 
     function gradePart1Practice(qId) {
       const q = questionBank.find(item => item.id === qId);
       const state = practiceState[qId] || {};
       if (state.selectedIdx === undefined) {
-        showToast("Please select choice (1), (2), (3), or (4) before submitting.", "⚠");
+        showToast("Please select choice (1), (2), (3), or (4) before checking your answer.", "⚠");
         return;
       }
 
@@ -1436,8 +1686,7 @@
         creditsEarned,
         feedbackTitle: isCorrect
           ? `Correct! Choice (${q.correctIndex + 1}) earns 2 credits.`
-          : `Incorrect. You selected (${state.selectedIdx + 1}); the correct answer is (${q.correctIndex + 1}).`,
-        tutorHistory: state.tutorHistory || []
+          : `Incorrect. You selected (${state.selectedIdx + 1}); the correct answer is (${q.correctIndex + 1}).`
       };
 
       recordMasteryResult(q.topic, creditsEarned, q.credits);
@@ -1445,38 +1694,39 @@
     }
 
     // -------------------------------------------------------------------------
-    // 6. GEMINI API HELPER WITH EXPONENTIAL BACKOFF
+    // 6. AUTOMATED ALGEBRAIC CONSTRUCTED-RESPONSE RUBRIC SCORER
     // -------------------------------------------------------------------------
-    async function callGeminiAPI(payload, retries = 3) {
-      const apiKey = ""; // Canvas runtime automatically supplies the API key when empty
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    function evaluateConstructedResponse(q, studentWork) {
+      const normalized = studentWork.toLowerCase().replace(/\s+/g, "");
+      const keywords = q.expectedKeywords || [];
+      let matches = 0;
 
-      for (let attempt = 0; attempt <= retries; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-          const data = await response.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error("Empty Gemini response");
-          return text;
-        } catch (err) {
-          if (attempt === retries) throw err;
-          const delayMs = Math.pow(2, attempt) * 1000;
-          await new Promise(res => setTimeout(res, delayMs));
+      keywords.forEach(kw => {
+        if (normalized.includes(kw.toLowerCase().replace(/\s+/g, ""))) {
+          matches++;
         }
+      });
+
+      const hasAlgebraicSteps = studentWork.includes("=") || studentWork.includes("<") || studentWork.includes(">") || studentWork.split("\n").length >= 2;
+      const ratio = keywords.length > 0 ? matches / keywords.length : 0;
+
+      let creditsEarned = 0;
+      if (ratio >= 0.55 && hasAlgebraicSteps) {
+        creditsEarned = q.credits;
+      } else if (ratio >= 0.25 || (matches >= 1 && hasAlgebraicSteps)) {
+        creditsEarned = Math.max(1, Math.floor(q.credits / 2));
       }
+
+      const feedback = creditsEarned === q.credits
+        ? "Full credit awarded: your work includes the required algebraic steps and matches the official NYS Regents answer key."
+        : creditsEarned > 0
+          ? "Partial credit awarded: your response includes valid algebraic setup or partial values, though a final step or justification is incomplete. Compare your work with the model solution below."
+          : "0 credits awarded: be sure to show clear algebraic equations/steps and check your final values against the NYS scoring guide below.";
+
+      return { creditsEarned, feedback };
     }
 
-    // -------------------------------------------------------------------------
-    // 7. CONSTRUCTED RESPONSE RUBRIC GRADING (GEMINI API + DETERMINISTIC FALLBACK)
-    // -------------------------------------------------------------------------
-    async function gradeConstructedResponse(qId) {
+    function gradeConstructedResponse(qId) {
       const q = questionBank.find(item => item.id === qId);
       const inputEl = document.getElementById(`crInput-${qId}`);
       const studentWork = (inputEl?.value || "").trim();
@@ -1486,60 +1736,7 @@
         return;
       }
 
-      const btn = document.getElementById(`btnGradeCR-${qId}`);
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<span class="animate-pulse">Scoring against NYS Regents Rubric...</span>`;
-      }
-
-      let creditsEarned = 0;
-      let rubricFeedback = "";
-
-      try {
-        const prompt = `You are an official New York State Education Department (NYSED) Algebra I Regents exam grader.
-Grade the student's constructed response strictly according to the NYS Regents scoring rubric.
-
-Question (${q.part}, Max ${q.credits} credits):
-${q.prompt}
-
-Official Answer Key:
-${q.answerKey || q.solutionSteps.join(" ")}
-
-Official Scoring Rubric:
-${q.rubric}
-
-Student's Response:
-${studentWork}
-
-Return a JSON object with:
-- "creditsEarned": integer from 0 to ${q.credits}
-- "feedback": concise, constructive NYS Regents grader explanation noting what earned credit and any conceptual or computational errors.`;
-
-        const payload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "OBJECT",
-              properties: {
-                creditsEarned: { type: "INTEGER" },
-                feedback: { type: "STRING" }
-              },
-              required: ["creditsEarned", "feedback"]
-            }
-          }
-        };
-
-        const rawJson = await callGeminiAPI(payload);
-        const parsed = JSON.parse(rawJson);
-        creditsEarned = Math.max(0, Math.min(q.credits, Number(parsed.creditsEarned) || 0));
-        rubricFeedback = parsed.feedback || "Evaluated against NYS Regents scoring guidelines.";
-      } catch (err) {
-        // Deterministic Fallback Rubric Scorer
-        const result = deterministicFallbackGrade(q, studentWork);
-        creditsEarned = result.creditsEarned;
-        rubricFeedback = result.feedback;
-      }
+      const { creditsEarned, feedback } = evaluateConstructedResponse(q, studentWork);
 
       practiceState[qId] = {
         textResponse: studentWork,
@@ -1549,208 +1746,54 @@ Return a JSON object with:
           ? `Full Credit (${creditsEarned}/${q.credits}) — Meets All NYS Rubric Criteria`
           : creditsEarned > 0
             ? `Partial Credit (${creditsEarned}/${q.credits}) — Valid Algebraic Method`
-            : `0 / ${q.credits} Credits — Review Step-by-Step Solution`,
-        rubricFeedback,
-        tutorHistory: []
+            : `0 / ${q.credits} Credits — Review Model Solution`,
+        rubricFeedback: feedback
       };
 
       recordMasteryResult(q.topic, creditsEarned, q.credits);
       renderPracticeQuestion();
     }
 
-    function deterministicFallbackGrade(q, studentWork) {
-      const normalized = studentWork.toLowerCase().replace(/\s+/g, "");
-      const keywords = q.expectedKeywords || [];
-      let matches = 0;
-      keywords.forEach(kw => {
-        if (normalized.includes(kw.toLowerCase().replace(/\s+/g, ""))) {
-          matches++;
-        }
-      });
-
-      const hasWorkLines = studentWork.split("\n").length >= 2 || studentWork.includes("=");
-      const ratio = keywords.length > 0 ? matches / keywords.length : 0;
-
-      let creditsEarned = 0;
-      if (ratio >= 0.6 && hasWorkLines) {
-        creditsEarned = q.credits;
-      } else if (ratio >= 0.3 || (matches >= 1 && hasWorkLines)) {
-        creditsEarned = Math.max(1, Math.floor(q.credits / 2));
-      }
-
-      const feedback = creditsEarned === q.credits
-        ? "Your response demonstrates a complete, accurate algebraic solution matching the official NYS Regents answer key."
-        : creditsEarned > 0
-          ? "Partial credit awarded: your work includes key algebraic steps or partial values, though a final value or justification step is missing."
-          : "No credit awarded: ensure all algebraic steps are shown clearly and compare your final values with the NYS scoring guide below.";
-
-      return { creditsEarned, feedback };
-    }
-
     // -------------------------------------------------------------------------
-    // 8. AI REGENTS QUESTION GENERATOR (GEMINI API STRUCTURED JSON)
-    // -------------------------------------------------------------------------
-    async function generateAIRegentsQuestion() {
-      const topicSelect = document.getElementById("filterTopic").value;
-      const partSelect = document.getElementById("filterPart").value;
-      const difficulty = document.getElementById("genDifficulty").value;
-
-      const chosenTopic = topicSelect === "ALL"
-        ? ALL_TOPICS[Math.floor(Math.random() * ALL_TOPICS.length)]
-        : topicSelect;
-
-      const chosenPart = partSelect === "ALL"
-        ? (Math.random() < 0.72 ? "Part I" : (Math.random() < 0.6 ? "Part II" : "Part III"))
-        : partSelect;
-
-      const credits = chosenPart === "Part III" ? 4 : 2;
-      const isPart1 = chosenPart === "Part I";
-
-      const btn = document.getElementById("btnGenerateAI");
-      const spinner = document.getElementById("genSpinner");
-      const icon = document.getElementById("genIcon");
-      btn.disabled = true;
-      spinner.classList.remove("hidden");
-      icon.classList.add("hidden");
-
-      try {
-        const prompt = `Create 1 brand-new, mathematically verified New York State Algebra I Regents exam question modeled directly after authentic NYSED Regents exams (nysedregents.org/algebraone/).
-
-Parameters:
-- NYS Algebra 1 Domain/Topic: ${chosenTopic}
-- Exam Part: ${chosenPart} (${credits} credits)
-- Difficulty: ${difficulty}
-
-Formatting Rules:
-1. Wrap ALL mathematical expressions, variables, equations, and inequalities in single dollar signs ($...$) for KaTeX rendering.
-2. Match the formal, precise wording of official NYS Regents exam booklets.
-3. ${isPart1 ? "Provide 4 distinct choices (without numbering prefixes like (1)) where distractors reflect authentic student algebra errors, and provide a 4-item distractorAnalysis array explaining why each choice (1)-(4) is right or wrong." : "Provide a constructed-response prompt asking the student to show algebraic work or justify their answer, along with an answerKey, expectedKeywords array, and official NYS 0-to-" + credits + " credit rubric."}
-4. Double-check all arithmetic so the solution is 100% mathematically sound.`;
-
-        const payload = {
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "OBJECT",
-              properties: {
-                standard: { type: "STRING" },
-                prompt: { type: "STRING" },
-                choices: { type: "ARRAY", items: { type: "STRING" } },
-                correctIndex: { type: "INTEGER" },
-                answerKey: { type: "STRING" },
-                expectedKeywords: { type: "ARRAY", items: { type: "STRING" } },
-                solutionSteps: { type: "ARRAY", items: { type: "STRING" } },
-                distractorAnalysis: { type: "ARRAY", items: { type: "STRING" } },
-                rubric: { type: "STRING" }
-              },
-              required: ["standard", "prompt", "solutionSteps", "rubric"]
-            }
-          }
-        };
-
-        const rawJson = await callGeminiAPI(payload);
-        const gen = JSON.parse(rawJson);
-
-        const newQuestion = {
-          id: "AI-REG-" + Date.now(),
-          source: `AI Synthesized NYS Regents Item • ${chosenPart}`,
-          part: chosenPart,
-          credits,
-          topic: chosenTopic,
-          standard: gen.standard || "A-REI.B.3",
-          prompt: gen.prompt,
-          choices: isPart1 ? (gen.choices && gen.choices.length === 4 ? gen.choices : ["$1$", "$2$", "$3$", "$4$"]) : undefined,
-          correctIndex: isPart1 ? Math.max(0, Math.min(3, gen.correctIndex ?? 0)) : undefined,
-          answerKey: gen.answerKey || "",
-          expectedKeywords: gen.expectedKeywords || [],
-          solutionSteps: gen.solutionSteps || ["Solve algebraically."],
-          distractorAnalysis: isPart1 ? (gen.distractorAnalysis || []) : undefined,
-          rubric: gen.rubric || `${credits} credits for a complete and accurate solution.`
-        };
-
-        questionBank.unshift(newQuestion);
-        filteredQuestions = [newQuestion, ...filteredQuestions];
-        currentPracticeIdx = 0;
-        renderPracticeQuestion();
-        showToast(`Generated new ${chosenPart} Regents question on ${chosenTopic}!`, "✨");
-      } catch (err) {
-        showToast("AI Generator temporarily unavailable—loaded a fresh archive question instead.", "ℹ");
-        randomPracticeQuestion();
-      } finally {
-        btn.disabled = false;
-        spinner.classList.add("hidden");
-        icon.classList.remove("hidden");
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // 9. ASK REGENTS TUTOR (IN-CARD CONVERSATIONAL FOLLOW-UP)
-    // -------------------------------------------------------------------------
-    async function askRegentsTutor(qId) {
-      const q = questionBank.find(item => item.id === qId);
-      const input = document.getElementById(`tutorInput-${qId}`);
-      const userQuestion = (input?.value || "").trim();
-      if (!userQuestion) return;
-
-      if (!practiceState[qId].tutorHistory) practiceState[qId].tutorHistory = [];
-      practiceState[qId].tutorHistory.push({ role: "user", text: userQuestion });
-      input.value = "";
-      renderPracticeQuestion();
-
-      try {
-        const prompt = `You are a supportive, expert New York State Algebra I Regents tutor.
-A student just completed this Regents question and has a follow-up question.
-
-Question: ${q.prompt}
-Official Solution: ${q.solutionSteps.join(" ")}
-Student's Follow-Up Question: ${userQuestion}
-
-Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
-
-        const reply = await callGeminiAPI({
-          contents: [{ parts: [{ text: prompt }] }]
-        });
-
-        practiceState[qId].tutorHistory.push({ role: "tutor", text: reply });
-      } catch (err) {
-        practiceState[qId].tutorHistory.push({
-          role: "tutor",
-          text: "Review the official step-by-step solution above—make sure to isolate the variable using inverse operations and double-check signs."
-        });
-      }
-
-      renderPracticeQuestion();
-    }
-
-    // -------------------------------------------------------------------------
-    // 10. TIMED REGENTS EXAM SIMULATOR
+    // 7. TIMED REGENTS EXAM SIMULATOR
     // -------------------------------------------------------------------------
     function startRegentsSimulation() {
-      const count = parseInt(document.getElementById("simLength").value, 10);
+      const format = document.getElementById("simFormat").value;
       const focus = document.getElementById("simFocus").value;
 
       let pool = [...questionBank];
       if (focus === "ALGEBRA") {
-        pool = pool.filter(q =>
-          ["Linear Equations & Inequalities", "Systems of Equations & Inequalities", "Polynomials & Factoring"].includes(q.topic)
-        );
+        pool = pool.filter(q => ["Linear Equations & Inequalities", "Systems of Equations & Inequalities", "Polynomials & Factoring"].includes(q.topic));
       } else if (focus === "FUNCTIONS") {
-        pool = pool.filter(q =>
-          ["Quadratic Functions & Equations", "Exponential Growth & Decay", "Functions, Domain & Rate of Change", "Arithmetic & Geometric Sequences"].includes(q.topic)
-        );
+        pool = pool.filter(q => ["Functions & Sequences", "Quadratic Equations & Functions", "Exponential Functions"].includes(q.topic));
       }
-      if (pool.length < count) pool = [...questionBank];
 
-      // Shuffle and slice
-      const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
-      const minutes = count === 8 ? 25 : count === 12 ? 45 : 75;
+      let selected = [];
+      let minutes = 45;
+
+      if (format === "part1_24") {
+        const p1 = pool.filter(q => q.part === "Part I").sort(() => Math.random() - 0.5);
+        selected = p1.slice(0, 24);
+        while (selected.length < 24) {
+          selected.push(generateProceduralQuestion(focus === "ALL" ? "ALL" : "Linear Equations & Inequalities", "Part I"));
+        }
+        minutes = 50;
+      } else if (format === "quick10") {
+        selected = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+        minutes = 25;
+      } else {
+        const p1 = pool.filter(q => q.part === "Part I").sort(() => Math.random() - 0.5).slice(0, 10);
+        const cr = pool.filter(q => q.part !== "Part I").sort(() => Math.random() - 0.5).slice(0, 4);
+        selected = [...p1, ...cr];
+        minutes = 45;
+      }
 
       simState = {
         active: true,
-        questions: shuffled,
+        questions: selected,
         currentIdx: 0,
         answers: {},
+        flagged: {},
         secondsRemaining: minutes * 60,
         timerInterval: null
       };
@@ -1784,14 +1827,23 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
         `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
+    function toggleSimFlag() {
+      const q = simState.questions[simState.currentIdx];
+      simState.flagged[q.id] = !simState.flagged[q.id];
+      renderSimQuestion();
+    }
+
     function renderSimQuestion() {
       const q = simState.questions[simState.currentIdx];
       const ans = simState.answers[q.id] || {};
+      const isFlagged = Boolean(simState.flagged[q.id]);
 
       document.getElementById("simProgressText").textContent =
         `Question ${simState.currentIdx + 1} of ${simState.questions.length} (${q.part} • ${q.credits} Credits)`;
 
-      // Render Palette
+      const flagBtn = document.getElementById("btnFlagSimQuestion");
+      flagBtn.textContent = isFlagged ? "⚑ Flagged for Review" : "⚑ Flag for Review";
+
       const palette = document.getElementById("simPalette");
       palette.innerHTML = simState.questions.map((item, idx) => {
         const itemAns = simState.answers[item.id];
@@ -1799,13 +1851,14 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
           ? itemAns?.selectedIdx !== undefined
           : Boolean((itemAns?.textResponse || "").trim());
         const isCurrent = idx === simState.currentIdx;
+        const flagged = Boolean(simState.flagged[item.id]);
 
-        let cls = "w-8 h-8 rounded-lg text-xs font-bold border transition ";
+        let cls = "w-8 h-8 rounded-lg text-xs font-bold border transition cursor-pointer relative ";
         if (isCurrent) cls += "bg-regents-navy text-white border-regents-navy ring-2 ring-amber-400";
         else if (isAnswered) cls += "bg-emerald-100 text-emerald-900 border-emerald-400";
         else cls += "bg-white text-slate-600 border-slate-300 hover:bg-slate-100";
 
-        return `<button onclick="simJumpTo(${idx})" class="${cls}">${idx + 1}</button>`;
+        return `<button onclick="simJumpTo(${idx})" class="${cls}">${idx + 1}${flagged ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500"></span>' : ''}</button>`;
       }).join("");
 
       const area = document.getElementById("simQuestionArea");
@@ -1814,7 +1867,7 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
           <div class="regents-card rounded-2xl p-6">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
               <span class="text-xs font-bold uppercase tracking-wider text-regents-navy">${q.part} • ${q.topic}</span>
-              <span class="text-xs font-bold text-amber-700">${q.credits} Credits</span>
+              <span class="text-xs font-bold text-amber-800">${q.credits} Credits</span>
             </div>
             <div class="regents-serif text-lg text-slate-900 leading-relaxed mb-5">${q.prompt}</div>
             <div class="space-y-2.5">
@@ -1822,7 +1875,7 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
                 const selected = ans.selectedIdx === idx;
                 return `
                   <button onclick="simSelectChoice('${q.id}', ${idx})"
-                    class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 ${selected ? 'border-regents-navy bg-blue-50/70 ring-1 ring-regents-navy' : 'border-slate-300 bg-white hover:bg-slate-50'}">
+                    class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 cursor-pointer ${selected ? 'border-regents-navy bg-blue-50/70 ring-1 ring-regents-navy' : 'border-slate-300 bg-white hover:bg-slate-50'}">
                     <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-serif font-bold text-sm ${selected ? 'bg-regents-navy text-white border-regents-navy' : 'bg-slate-100 text-slate-700 border-slate-300'}">
                       (${idx + 1})
                     </span>
@@ -1838,11 +1891,11 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
           <div class="regents-card rounded-2xl p-6">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
               <span class="text-xs font-bold uppercase tracking-wider text-regents-navy">${q.part} Constructed Response • ${q.topic}</span>
-              <span class="text-xs font-bold text-amber-700">${q.credits} Credits</span>
+              <span class="text-xs font-bold text-amber-800">${q.credits} Credits</span>
             </div>
             <div class="regents-serif text-lg text-slate-900 leading-relaxed whitespace-pre-line mb-4">${q.prompt}</div>
-            <textarea id="simText-${q.id}" oninput="simUpdateText('${q.id}', this.value)" rows="5"
-              placeholder="Show all algebraic work and write your final answer..."
+            <textarea oninput="simUpdateText('${q.id}', this.value)" rows="5"
+              placeholder="Show all algebraic steps and write your final answer..."
               class="w-full rounded-xl border border-slate-300 p-3.5 font-mono text-sm focus:border-regents-navy focus:outline-none">${ans.textResponse || ""}</textarea>
           </div>
         `;
@@ -1874,7 +1927,6 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
     }
 
     function computeRegentsScaleScore(pct) {
-      // Authentic NYSED Algebra 1 Regents Performance Levels (Levels 1–5)
       if (pct >= 85) return { scale: Math.round(85 + (pct - 85) * 1.0), level: "Level 5 (Exceeds Standards — Mastery)" };
       if (pct >= 72) return { scale: Math.round(75 + (pct - 72) * 0.76), level: "Level 4 (Meets Regents Standards)" };
       if (pct >= 55) return { scale: Math.round(65 + (pct - 55) * 0.58), level: "Level 3 (Passing / Regents Proficient)" };
@@ -1901,13 +1953,13 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
             note = `Correct: Choice (${q.correctIndex + 1})`;
           } else {
             note = ans.selectedIdx !== undefined
-              ? `Selected (${ans.selectedIdx + 1}); Correct was (${q.correctIndex + 1})`
+              ? `You selected (${ans.selectedIdx + 1}); Correct was (${q.correctIndex + 1})`
               : `Unanswered; Correct was (${q.correctIndex + 1})`;
           }
         } else {
           const text = (ans.textResponse || "").trim();
           if (text) {
-            const res = deterministicFallbackGrade(q, text);
+            const res = evaluateConstructedResponse(q, text);
             earned = res.creditsEarned;
             note = res.feedback;
           } else {
@@ -1931,11 +1983,11 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
         <div class="regents-card rounded-2xl p-6 sm:p-8 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Official Score Report</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Official Score Report</span>
               <h2 class="text-2xl font-bold text-regents-navy mt-1">Regents Practice Exam Results</h2>
             </div>
-            <button onclick="resetSimulatorToSetup()" class="px-4 py-2.5 rounded-xl bg-regents-navy text-white text-sm font-bold">
-              Configure New Exam
+            <button onclick="resetSimulatorToSetup()" class="px-4 py-2.5 rounded-xl bg-regents-navy text-white text-sm font-bold cursor-pointer">
+              Start New Exam
             </button>
           </div>
 
@@ -1945,11 +1997,11 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
               <div class="text-3xl font-bold text-regents-navy mt-1">${totalEarned} / ${totalPossible}</div>
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-xs font-semibold uppercase text-slate-500">Estimated Regents Scale Score</div>
+              <div class="text-xs font-semibold uppercase text-slate-500">NYS Regents Scale Score</div>
               <div class="text-3xl font-bold text-emerald-700 mt-1">${scaleInfo.scale} <span class="text-sm font-normal text-slate-500">/ 100</span></div>
             </div>
             <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-              <div class="text-xs font-semibold uppercase text-amber-800">NYS Performance Level</div>
+              <div class="text-xs font-semibold uppercase text-amber-800">Performance Level</div>
               <div class="text-base font-bold text-amber-950 mt-1.5">${scaleInfo.level}</div>
             </div>
           </div>
@@ -1981,7 +2033,7 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
     }
 
     // -------------------------------------------------------------------------
-    // 11. TOPIC MASTERY & ANALYTICS DASHBOARD
+    // 8. MASTERY & PROGRESS TRACKER
     // -------------------------------------------------------------------------
     function renderAnalyticsDashboard() {
       let totalAttempted = 0;
@@ -2009,11 +2061,11 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div>
                 <span class="font-bold text-sm text-regents-navy">${topic}</span>
-                <span class="ml-2 text-xs text-slate-500">(${s.attempted} attempted)</span>
+                <span class="ml-2 text-xs text-slate-500">(${s.attempted} completed)</span>
               </div>
               <div class="flex items-center gap-3">
                 <span class="text-xs font-mono font-bold text-slate-700">${s.creditsEarned} / ${s.creditsPossible} Credits (${pct}%)</span>
-                <button onclick="practiceSpecificTopic('${topic}')" class="text-xs font-semibold text-amber-700 hover:underline">
+                <button onclick="practiceSpecificTopic('${topic}')" class="text-xs font-semibold text-amber-700 hover:underline cursor-pointer">
                   Practice →
                 </button>
               </div>
@@ -2031,7 +2083,7 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
       if (totalPossible > 0) {
         const overallPct = (totalEarned / totalPossible) * 100;
         const scale = computeRegentsScaleScore(overallPct);
-        document.getElementById("statProjectedLevel").textContent = `${scale.scale} (${scale.level.split(" ")[0]} ${scale.level.split(" ")[1]})`;
+        document.getElementById("statProjectedLevel").textContent = `${scale.scale} / 100 — ${scale.level.split("(")[0].trim()}`;
       } else {
         document.getElementById("statProjectedLevel").textContent = "Complete a question to project";
       }
@@ -2056,18 +2108,18 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
         }
       });
       practiceSpecificTopic(weakest);
-      showToast(`Targeting weakest domain: ${weakest}`, "🎯");
+      showToast(`Practicing your weakest domain: ${weakest}`, "🎯");
     }
 
     function resetAnalytics() {
       ALL_TOPICS.forEach(t => masteryStats[t] = { attempted: 0, creditsEarned: 0, creditsPossible: 0 });
-      localStorage.setItem("nys_alg1_mastery_v1", JSON.stringify(masteryStats));
+      localStorage.setItem("nys_alg1_student_mastery_v1", JSON.stringify(masteryStats));
       renderAnalyticsDashboard();
-      showToast("Mastery analytics reset.", "ℹ");
+      showToast("Progress statistics reset.", "ℹ");
     }
 
     // -------------------------------------------------------------------------
-    // 12. INTERACTIVE HTML5 CANVAS FUNCTION GRAPHER & TABLE OF VALUES
+    // 9. INTERACTIVE 3-FUNCTION GRAPHING CALCULATOR & INTERCEPT FINDER
     // -------------------------------------------------------------------------
     function compileMathExpression(exprStr) {
       if (!exprStr || !exprStr.trim()) return null;
@@ -2087,12 +2139,8 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
           .replace(/\bpi\b/g, "Math.PI")
           .replace(/\be\b/g, "Math.E");
 
-        // Reject unsafe tokens
-        if (/[^0-9x+\-*/().,MathsqrtabsincoaglPIE\s]/.test(cleaned)) {
-          return null;
-        }
+        if (/[^0-9x+\-*/().,MathsqrtabsincoaglPIE\s]/.test(cleaned)) return null;
         const fn = new Function("x", `try { return (${cleaned}); } catch(e) { return NaN; }`);
-        // Test evaluation
         fn(1);
         return fn;
       } catch (e) {
@@ -2103,6 +2151,8 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
     function resetGrapherInputs() {
       document.getElementById("func1Input").value = "x^2 - 4";
       document.getElementById("func2Input").value = "2*x - 1";
+      document.getElementById("func3Input").value = "";
+      document.getElementById("graphWindowRange").value = "10";
       drawGrapher();
     }
 
@@ -2123,35 +2173,31 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, w, h);
 
-      const range = 10; // -10 to 10
+      const range = parseInt(document.getElementById("graphWindowRange").value, 10) || 10;
+      const stepLabel = range === 20 ? 4 : range === 10 ? 2 : 1;
       const cx = w / 2;
       const cy = h / 2;
       const scaleX = w / (range * 2);
       const scaleY = h / (range * 2);
 
-      // Grid lines
-      ctx.lineWidth = 1;
       for (let i = -range; i <= range; i++) {
-        ctx.strokeStyle = i === 0 ? "#0f294a" : "#e2e8f0";
+        ctx.strokeStyle = i === 0 ? "#1B365D" : "#E2E8F0";
         ctx.lineWidth = i === 0 ? 1.8 : 1;
 
-        // Vertical
         const px = cx + i * scaleX;
         ctx.beginPath();
         ctx.moveTo(px, 0);
         ctx.lineTo(px, h);
         ctx.stroke();
 
-        // Horizontal
         const py = cy - i * scaleY;
         ctx.beginPath();
         ctx.moveTo(0, py);
         ctx.lineTo(w, py);
         ctx.stroke();
 
-        // Axis labels
-        if (i !== 0 && i % 2 === 0) {
-          ctx.fillStyle = "#64748b";
+        if (i !== 0 && i % stepLabel === 0) {
+          ctx.fillStyle = "#64748B";
           ctx.font = "10px Inter, sans-serif";
           ctx.fillText(String(i), px - 6, cy + 12);
           ctx.fillText(String(i), cx + 5, py + 3);
@@ -2160,6 +2206,7 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
 
       const f1 = compileMathExpression(document.getElementById("func1Input").value);
       const f2 = compileMathExpression(document.getElementById("func2Input").value);
+      const f3 = compileMathExpression(document.getElementById("func3Input").value);
 
       function plotCurve(fn, color) {
         if (!fn) return;
@@ -2167,7 +2214,7 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
         ctx.lineWidth = 2.5;
         ctx.beginPath();
         let penDown = false;
-        for (let px = 0; px <= w; px += 1.5) {
+        for (let px = 0; px <= w; px += 1.25) {
           const x = (px - cx) / scaleX;
           const y = fn(x);
           if (typeof y === "number" && isFinite(y) && Math.abs(y) <= range * 2) {
@@ -2185,23 +2232,32 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
         ctx.stroke();
       }
 
-      plotCurve(f1, "#1d4ed8");
-      plotCurve(f2, "#d97706");
+      plotCurve(f1, "#1D4ED8");
+      plotCurve(f2, "#D97706");
+      plotCurve(f3, "#059669");
 
-      // Populate Table of Values (-4 to 4)
+      // Populate Table (-5 to 5) & detect integer intersections / y-intercepts
       const tbody = document.getElementById("graphTableBody");
       const intersections = [];
+      const intercepts = [];
       let rowsHTML = "";
-      for (let x = -4; x <= 4; x++) {
+
+      for (let x = -5; x <= 5; x++) {
         const y1 = f1 ? f1(x) : null;
         const y2 = f2 ? f2(x) : null;
-        const y1Str = y1 !== null && isFinite(y1) ? Number(y1.toFixed(2)) : "—";
-        const y2Str = y2 !== null && isFinite(y2) ? Number(y2.toFixed(2)) : "—";
+        const y3 = f3 ? f3(x) : null;
+
+        const fmt = v => (v !== null && isFinite(v)) ? Number(v.toFixed(2)) : "—";
+
+        if (x === 0) {
+          if (y1 !== null && isFinite(y1)) intercepts.push(`f(0) = ${fmt(y1)}`);
+          if (y2 !== null && isFinite(y2)) intercepts.push(`g(0) = ${fmt(y2)}`);
+          if (y3 !== null && isFinite(y3)) intercepts.push(`h(0) = ${fmt(y3)}`);
+        }
 
         if (y1 !== null && y2 !== null && isFinite(y1) && isFinite(y2) && Math.abs(y1 - y2) < 1e-6) {
-          intersections.push(`(${x}, ${Number(y1.toFixed(2))})`);
-          // Highlight intersection dot on canvas
-          ctx.fillStyle = "#059669";
+          intersections.push(`f & g at (${x}, ${fmt(y1)})`);
+          ctx.fillStyle = "#DC2626";
           ctx.beginPath();
           ctx.arc(cx + x * scaleX, cy - y1 * scaleY, 5, 0, Math.PI * 2);
           ctx.fill();
@@ -2210,19 +2266,20 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
         rowsHTML += `
           <tr>
             <td class="py-1 px-2 font-bold text-slate-700">${x}</td>
-            <td class="py-1 px-2 text-blue-700">${y1Str}</td>
-            <td class="py-1 px-2 text-amber-700">${y2Str}</td>
+            <td class="py-1 px-2 text-blue-700">${fmt(y1)}</td>
+            <td class="py-1 px-2 text-amber-700">${fmt(y2)}</td>
+            <td class="py-1 px-2 text-emerald-700">${fmt(y3)}</td>
           </tr>
         `;
       }
       tbody.innerHTML = rowsHTML;
 
       const noteEl = document.getElementById("graphIntersectionNote");
-      if (intersections.length > 0) {
-        noteEl.innerHTML = `<span class="font-bold text-emerald-700">Integer Intersection(s) Found:</span> ${intersections.join(", ")} (Window: $-10 \\le x, y \\le 10$)`;
-      } else {
-        noteEl.innerHTML = `Grid window: $-10 \\le x \\le 10$, $-10 \\le y \\le 10$.`;
-      }
+      const parts = [];
+      if (intercepts.length > 0) parts.push(`<strong>y-Intercepts:</strong> ${intercepts.join(", ")}`);
+      if (intersections.length > 0) parts.push(`<span class="text-rose-700 font-bold">Integer Intersections:</span> ${intersections.join(", ")}`);
+      parts.push(`Window: $-${range} \\le x, y \\le ${range}$`);
+      noteEl.innerHTML = parts.join(" &nbsp;•&nbsp; ");
       renderMathInElementSafe(noteEl);
     }
 
@@ -2233,7 +2290,7 @@ Answer clearly and concisely in 2–4 sentences. Use $...$ for math notation.`;
     });
 
     // -------------------------------------------------------------------------
-    // 13. INITIALIZE ON LOAD
+    // 10. INITIALIZE APP
     // -------------------------------------------------------------------------
     window.addEventListener("DOMContentLoaded", () => {
       applyPracticeFilters();
